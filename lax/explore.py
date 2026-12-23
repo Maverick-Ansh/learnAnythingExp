@@ -156,6 +156,7 @@ def explore(step, layout, strategy: str, rng: random.Random, budget: int = BUDGE
 
     "seek": until success has been seen once, half of the decisions try to WIN under one sampled model and follow that
     plan while reality agrees with it; the rest is "disagree". "seek_on" keeps doing so after the first success.
+    "seek_lib" and "prove" replace the fitter's sampled model by the rule library (see lax.certify.aim).
     """
     mem, s, used, cut, fallback, asked = Memory(layout), initial(layout), 0, {}, 0, 0
     trip, seen = [], False  # trip = [(action, state the sampled model expects next)]
@@ -170,6 +171,12 @@ def explore(step, layout, strategy: str, rng: random.Random, budget: int = BUDGE
         if strategy in ("seek", "seek_on") and not trip and used >= CALIBRATION and not (seen and strategy == "seek") and rng.random() < .5:
             m, x = fit(mem, rng, sample=True), s
             for b in tile_plan(m, layout, s, min(16, budget - used)) or ():
+                x = predict(m, layout, x, b)
+                trip.append((b, x))
+        if strategy in ("seek_lib", "prove") and not trip and used >= CALIBRATION and rng.random() < .5:
+            from .certify import aim
+            m, x = (r := aim(strategy, mem, layout, s, rng, min(16, budget - used)))[0], s
+            for b in r[1]:
                 x = predict(m, layout, x, b)
                 trip.append((b, x))
         if used < CALIBRATION and first:

@@ -12,7 +12,7 @@ from collections import Counter, deque
 from functools import lru_cache
 from itertools import permutations
 
-from .gridworld import CAP, SWM, initial, move, predict
+from .gridworld import CAP, SWM, initial, move, predict, tile_plan
 
 BUDGET, CALIBRATION = 32, 6
 _CH = [(0, ">=", 1), (0, ">=", 2), (1, ">=", 1), (1, ">=", 2)]
@@ -152,25 +152,37 @@ def candidates(layout, ops, s, left):
 
 
 def explore(step, layout, strategy: str, rng: random.Random, budget: int = BUDGET, committee: int = 8, marks=()):
-    """Spend `budget` real steps (a reset costs one). Returns (Memory, {mark: log length}, fallback rate)."""
+    """Spend `budget` real steps (a reset costs one). Returns (Memory, {mark: log length}, fallback rate).
+
+    "seek": until success has been seen once, half of the decisions try to WIN under one sampled model and follow that
+    plan while reality agrees with it; the rest is "disagree". "seek_on" keeps doing so after the first success.
+    """
     mem, s, used, cut, fallback, asked = Memory(layout), initial(layout), 0, {}, 0, 0
+    trip, seen = [], False  # trip = [(action, state the sampled model expects next)]
     first = list(range(6))
     rng.shuffle(first)
     while used < budget:
         if used in marks:
             cut.setdefault(used, len(mem.log))
         if s[5]:
-            s, used = initial(layout), used + 1
+            s, used, trip = initial(layout), used + 1, []
             continue
+        if strategy in ("seek", "seek_on") and not trip and used >= CALIBRATION and not (seen and strategy == "seek") and rng.random() < .5:
+            m, x = fit(mem, rng, sample=True), s
+            for b in tile_plan(m, layout, s, min(16, budget - used)) or ():
+                x = predict(m, layout, x, b)
+                trip.append((b, x))
         if used < CALIBRATION and first:
             a = first.pop()
+        elif trip:
+            a = trip[0][0]
         elif strategy == "random":
             a = rng.randrange(6)
         else:
             base = fit(mem, rng, sample=False)
             tried = Counter(layout.tile_at(x[0]) for x, b, _ in mem.log if b == base.ops.index(4))
             C, plan = candidates(layout, base.ops, s, budget - used), None
-            if strategy in ("disagree", "scrambled"):
+            if strategy != "coverage":
                 asked += 1
                 M = [fit(mem, rng, sample=True) for _ in range(committee)]
                 scored = []
@@ -198,6 +210,8 @@ def explore(step, layout, strategy: str, rng: random.Random, budget: int = BUDGE
             a = plan[0]
         u = step(s, a)
         mem.add(s, a, u)
+        trip = trip[1:] if trip and trip[0] == (a, u) else []
+        seen = seen or u[5] == 1
         s, used = u, used + 1
     cut[budget] = len(mem.log)
     return mem, cut, fallback / max(1, asked)

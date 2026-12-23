@@ -14,6 +14,7 @@ from lax.explore import explore, fit  # noqa: E402
 from lax.gridworld import SWM, predict, sample_task  # noqa: E402
 
 BUDGET = 128
+EXPLORER = os.environ.get("LAE_EXPLORER", "disagree")  # E3 used "disagree"; see E1c
 
 
 def task(key: str):
@@ -27,7 +28,7 @@ def task(key: str):
 def world(key: str):
     """key = 'split/family/seed'. Layouts 0-3 are for reward, 4-5 are only ever used for evaluation."""
     w, disc, lays, rng = task(key)
-    mem, _, _ = explore(lambda s, a: w.step(disc, s, a), disc, "disagree", rng, budget=BUDGET)
+    mem, _, _ = explore(lambda s, a: w.step(disc, s, a), disc, EXPLORER, rng, budget=BUDGET)
     return w, mem, lays
 
 

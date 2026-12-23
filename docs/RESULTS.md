@@ -3,6 +3,23 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E3b · What does training knowledge buy WITHOUT a neural network? (CPU, 2026-12-23)
+
+Written and run before any score of a trained Architect was seen. Development split, 48 worlds, 46 graphs.
+The library counts each object rule in 2400 training worlds, keeps the ones that replay the evidence, and weights them
+by frequency. It sees no held-out worlds.
+
+| Model from the same exploration log | Win | Real effects predicted |
+|---|---|---|
+| fitter, committee (no training knowledge) | 0.380 [0.250, 0.511] | 0.83 |
+| library, single best | 0.489 [0.348, 0.630] | 0.88 |
+| **library, committee** | **0.766 [0.658, 0.875]** | 0.88 |
+| whole-world templates, committee | 0.658 [0.527, 0.783] | 0.89 |
+
+**This is the bar for any trained Architect on families I and L.** Beating only the plain fitter would show that training
+data helps, not that a language model does. The library cannot contain rules that never occurred in training, so family T
+(timed rules) is where a learned Architect could still earn its place.
+
 ## E2b · Can the frozen 9B at least CHOOSE well? (2026-12-23)
 
 **No better than chance.** The fitter writes up to 8 rule sets that all replay the log; the Architect picks one. Same 80

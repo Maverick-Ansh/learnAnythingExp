@@ -167,6 +167,28 @@ class World:
             return json.dumps(sorted(rows))
         return self.family + min(key(0), key(1))
 
+    def meaning(self) -> str:
+        """What the six tiles DO in every context, up to tile order and swapping the counters.
+
+        canonical() keeps parameters that have no effect (a switch with h=0 ignores its channel), so two worlds with
+        one meaning can hash into different splits. split() stays as it was, to preserve existing keys; use meaning()
+        to exclude such siblings and to cluster statistics.
+        """
+        lay, act = Layout(frozenset(), (0, 1, 2, 3, 4, 5), 6), self.ops.index(4)
+
+        def table(i, sw):
+            out = []
+            for r0 in range(3):
+                for r1 in range(3):
+                    for b in range(2):
+                        for t in range(3):
+                            x = (r1, r0) if sw else (r0, r1)
+                            u = self.step(lay, (i, *x, b, t, 0), act)
+                            out.append(((u[2], u[1]) if sw else (u[1], u[2])) + u[3:])
+            return out
+        keys = [json.dumps(sorted(table(i, sw) for i in range(6))) for sw in (0, 1)]
+        return hashlib.sha256(min(keys).encode()).hexdigest()[:16]
+
     def split(self) -> str:
         if self.family == "T":
             return "held_family"

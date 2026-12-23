@@ -3,6 +3,23 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## Corrections from Astra's audit (2026-12-23)
+
+Each was reproduced independently before being accepted.
+
+- **Split leak.** `split()` hashes a switch's channel even when the switch ignores it, so worlds with the same behaviour
+  could land in different splits (618 of 6303 behaviours). `World.meaning()` now compares what tiles do, and frozen
+  manifests admit only worlds whose meaning appears in no training or library world. Of the 48 development worlds used
+  so far, 35 are clean. On those: warm-started Architect 0.486, fitter 0.343, library 0.743, so conclusions hold.
+- **Reward noise.** Candidates for one world were graded on different random prediction probes. Both first RL runs were
+  stopped at step ~11 and restarted with an exhaustive test of all 108 contexts. The stopped logs are kept, labelled.
+- **E3b `templates` row** silently used the library when no template fitted (7 of 48 worlds). Without that: 0.516, not 0.658.
+- **E0 weighting.** +0.958 weights worlds equally. Weighted by distinct graph it is +0.941 [0.824, 1.000]. Still a pass.
+- **Greedy scoring** replaced an unreadable greedy answer with a sampled one. No saved row was affected. Fixed.
+- **E1b holds** under Astra's exhaustive fidelity test: task - prediction = +0.094 [0.029, 0.166].
+- **Scope.** E2 and E2b show that this prompted, 4-bit Ornith-1.5-9B with short reasoning did not help here. They do not
+  show that language models in general cannot.
+
 ## E3b · What does training knowledge buy WITHOUT a neural network? (CPU, 2026-12-23)
 
 Written and run before any score of a trained Architect was seen. Development split, 48 worlds, 46 graphs.
@@ -14,7 +31,7 @@ by frequency. It sees no held-out worlds.
 | fitter, committee (no training knowledge) | 0.380 [0.250, 0.511] | 0.83 |
 | library, single best | 0.489 [0.348, 0.630] | 0.88 |
 | **library, committee** | **0.766 [0.658, 0.875]** | 0.88 |
-| whole-world templates, committee | 0.658 [0.527, 0.783] | 0.89 |
+| whole-world templates, committee | 0.516 (corrected, was 0.658) | |
 
 **This is the bar for any trained Architect on families I and L.** Beating only the plain fitter would show that training
 data helps, not that a language model does. The library cannot contain rules that never occurred in training, so family T

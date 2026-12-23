@@ -56,8 +56,8 @@ def main() -> None:
     elif cmd == "push":
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode="w:gz") as t:
-            for d in ("lax", "experiments", "tests"):
-                for p in sorted((ROOT / d).rglob("*.py")):
+            for d in ("lax", "experiments", "tests", "results"):
+                for p in sorted((ROOT / d).rglob("*.py") if d != "results" else (ROOT / d).rglob("manifest_*.json")):
                     data = p.read_bytes().replace(b"\r\n", b"\n")
                     info = tarfile.TarInfo(p.relative_to(ROOT).as_posix())
                     info.size = len(data)

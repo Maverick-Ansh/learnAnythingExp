@@ -3,7 +3,8 @@
   data   training worlds (families I and L, `train` split): exploration log -> true rules
   sft    supervised warm start, shared by both RL arms
   rl     group-baselined policy gradient (GRPO without the ratio: one update per batch of fresh samples)
-           --reward pred    R = P                         P = balanced accuracy on hidden transitions
+           --reward pred    R = P                         P = balanced accuracy over all 108 activation contexts
+           --reward pred3   R = P3                        P3 also balances win/loss endings: the stronger control
            --reward joint   R = 0.35 P + 0.65 U           U = wins of the CPU planner on 4 reward layouts
          advantages are standardised within a world, so the two arms get the same update scale
   eval   greedy and best-of-8 models on layouts never used for reward
@@ -164,7 +165,7 @@ def rl(a):
             P = [prompt_ids(tok, x) for x in B]
             outs = generate(m, tok, P, a.samples, 1.0)
             R = pool.map(reward, [(B[i // a.samples]["key"], tok.decode(o, skip_special_tokens=True)) for i, o in enumerate(outs)], chunksize=4)
-            val = [-0.5 if not r["ok"] else r["fid"] if a.reward == "pred" else .35 * r["fid"] + .65 * r["win"] for r in R]
+            val = [-0.5 if not r["ok"] else r["fid"] if a.reward == "pred" else r["fid3"] if a.reward == "pred3" else .35 * r["fid"] + .65 * r["win"] for r in R]
             adv = []
             for i in range(0, len(val), a.samples):
                 g = val[i:i + a.samples]
@@ -179,9 +180,11 @@ def rl(a):
                 T.scale.scale(loss).backward()
             g = T.step() if use else 0.0
             k = len(R)
+            W = [[r["win"] for r in R[i:i + a.samples]] for i in range(0, k, a.samples)]
             log(f"{a.out}/rl_{name}.jsonl", {
                 "step": s, "win": round(sum(r["win"] for r in R) / k, 3), "fid": round(sum(r["fid"] for r in R) / k, 3),
                 "replay_ok": round(sum(r["errors"] == 0 for r in R) / k, 3), "usable": round(sum(r["ok"] for r in R) / k, 3),
+                "fid3": round(sum(r["fid3"] for r in R) / k, 3), "win_varies": round(sum(len(set(x)) > 1 for x in W) / len(W), 2),
                 "signal": round(len(use) / k, 2), "len": round(sum(map(len, outs)) / k), "grad": round(g, 2), "sec": round(time.time() - t)})
             if (s + 1) % 5 == 0 or s == a.steps - 1:
                 m.save_pretrained(f"{a.ckpt}/{name}")
@@ -191,7 +194,7 @@ def evaluate(a):
     from lax.rewards import evaluate as score, example
     if a.split == "held_family" and not a.final:
         raise SystemExit("family T is evaluated once, with --final")
-    keys = [f"{a.split}/{f}/{i}" for f in ("T" if a.split == "held_family" else "IL") for i in range(a.n)]
+    keys = json.load(open(f"{a.out}/manifest_{a.split}.json"))
     tok, m = load(None if a.model == "base" else f"{a.ckpt}/{a.model}", train=False)
     torch.manual_seed(0)
     with mp.Pool(2) as pool:
@@ -214,7 +217,7 @@ if __name__ == "__main__":
     ap.add_argument("stage", choices=["data", "sft", "rl", "eval"])
     ap.add_argument("--n", type=int, default=1200, help="worlds per family")
     ap.add_argument("--steps", type=int, default=250)
-    ap.add_argument("--reward", choices=["pred", "joint"], default="joint")
+    ap.add_argument("--reward", choices=["pred", "pred3", "joint"], default="joint")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--worlds", type=int, default=8)

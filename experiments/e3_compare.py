@@ -18,7 +18,10 @@ for m in a.models.split(","):
     if os.path.exists(p):
         W[m] = {r["key"]: r for r in json.load(open(p))}
 lib = {r["key"]: r for r in json.load(open(f"results/e3/library_{a.split}.json"))}
-keys = sorted(set(lib).intersection(*W.values()))
+keys = json.load(open(f"results/e3/manifest_{a.split}.json"))
+missing = {m: [k for k in keys if k not in W[m]] for m in W} | {"library": [k for k in keys if k not in lib]}
+if any(missing.values()):
+    raise SystemExit(f"incomplete evaluation, no verdict: { {m: len(v) for m, v in missing.items()} }")
 print(f"{a.split}: {len(keys)} worlds, {len({lib[k]['graph'] for k in keys})} graphs")
 score = {f"{m} {n}": {k: W[m][k]["win"][n] for k in keys} for m in W for n in ("greedy", "best+robust")}
 score |= {n: {k: lib[k]["win"][n] for k in keys} for n in ("fitter+robust", "library+robust", "oracle")}

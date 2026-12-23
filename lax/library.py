@@ -21,10 +21,15 @@ def tile_programs(m: SWM) -> tuple:
 
 
 @lru_cache(maxsize=4)
+def training_worlds(n: int = 2400, seed: int = 0) -> tuple:
+    rng = random.Random(f"library-{seed}")
+    return tuple(sample_world(rng, "IL"[i % 2], "train") for i in range(n))
+
+
+@lru_cache(maxsize=4)
 def build(n: int = 2400, seed: int = 0):
     """Tile-program counts and whole-world templates from `n` TRAIN-split worlds (families I and L)."""
-    rng = random.Random(f"library-{seed}")
-    worlds = [tuple(sorted(tile_programs(sample_world(rng, "IL"[i % 2], "train").oracle()), key=repr)) for i in range(n)]
+    worlds = [tuple(sorted(tile_programs(w.oracle()), key=repr)) for w in training_worlds(n, seed)]
     return Counter(p for w in worlds for p in w), Counter(worlds)
 
 
@@ -37,7 +42,7 @@ def explains(prog: tuple, rows: frozenset) -> bool:
     return all(predict(m, _CELL, (0, *pre), 4) == (0, *post) for pre, post in rows)
 
 
-def committee(mem: Memory, rng: random.Random, k: int = 13, joint: bool = True) -> list:
+def committee(mem: Memory, rng: random.Random, k: int = 9, joint: bool = True) -> list:
     """Up to k models, most probable first. Empty if the library cannot explain the log."""
     counts, templates = build()
     ops = tuple((mem.ops_options() or [tuple(range(6))])[0])

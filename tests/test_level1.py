@@ -82,3 +82,27 @@ def test_constrained_grammar_covers_every_true_model():
             w = sample_world(rng, fam)
             body = rules.render(w.oracle(), w.names).split("\n", 1)[1]
             assert re.fullmatch(rules.grammar(w.names), body + "\n```")
+
+
+def test_meaning_ignores_parameters_without_effect():
+    from dataclasses import replace
+    rng, n = random.Random(5), 0
+    while n < 20:
+        w = sample_world(rng, rng.choice("ILT"))
+        i = next(i for i, (r, _) in enumerate(w.roles) if r == "switch")
+        q = dict(w.roles[i][1])
+        flip = lambda **k: replace(w, roles=(*w.roles[:i], ("switch", tuple(sorted({**q, **k}.items()))), *w.roles[i + 1:]))  # noqa: E731
+        if q["h"] == 0:
+            n += 1
+            assert flip(ch=1 - q["ch"]).meaning() == w.meaning()
+            assert flip(h=1).meaning() != w.meaning()
+        assert replace(w, roles=w.roles[::-1]).meaning() == w.meaning()
+
+
+def test_reward_probes_do_not_depend_on_the_candidate():
+    from lax.rewards import accuracy, balanced, world
+    w, _, lays = world("train/I/1")
+    empty = type(w.oracle())(w.ops, ())
+    a, b = accuracy(w, lays[0], w.oracle()), accuracy(w, lays[0], empty)
+    assert {k: len(v) for k, v in a.items()} == {k: len(v) for k, v in b.items()} and sum(map(len, a.values())) == 108
+    assert balanced(a) == {"fid": 1.0, "fid3": 1.0} and balanced(b)["fid"] == 0.5

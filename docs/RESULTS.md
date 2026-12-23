@@ -3,6 +3,51 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E1c · Trying to win while exploring (CPU, 2026-12-23)
+
+**Adopted.** The disagreement explorer never saw a success in more than half of its logs. `seek_on` spends half of its
+decisions trying to win under one sampled model, following the plan while reality agrees. Same 128 steps.
+Variant picked on the 48 clean development worlds; rule fixed and committed, then confirmed on 240 fresh worlds.
+
+| Confirmation, 240 worlds | disagree | seek_on | Difference |
+|---|---|---|---|
+| Saw a success | 0.41 | 0.58 | +0.17 [0.09, 0.25] |
+| Belief in the right kind of finish | 0.69 | 0.81 | +0.12 [0.08, 0.16] |
+| **Win, fitter + robust (deciding)** | 0.352 | 0.571 | **+0.219 [0.138, 0.300]** |
+| Win, rule library + robust | 0.679 | 0.792 | +0.113 [0.042, 0.183] |
+
+42% of logs still contain no success, so exploration is still a limit.
+
+## E3 · What RL changed in the small Architect (GPU, 2026-12-23) - stopped on development evidence
+
+48 clean development worlds, one seed per reward. **Not the registered test**: `held_combo` was not opened.
+
+| Architect (best of 9 + robust) | Win | Inventory worlds | Latch worlds |
+|---|---|---|---|
+| Warm start, no RL | 0.469 [0.344, 0.594] | 0.71 | 0.23 |
+| RL on prediction | 0.333 [0.208, 0.458] | 0.48 | 0.19 |
+| RL on task success | 0.417 [0.292, 0.552] | 0.81 | 0.02 |
+| fitter + robust | 0.385 [0.250, 0.521] | 0.48 | 0.29 |
+| **rule library + robust** | **0.688 [0.562, 0.812]** | 0.85 | 0.52 |
+
+Task success - prediction: +0.083 [-0.052, 0.229], inconclusive. Neither RL arm beats the warm start.
+
+**Why (`experiments/e3_diagnose.py`).** None of the three uses the evidence to decide what kind of finish it faces.
+
+| Share of drafts that write a latch finish | in inventory worlds (wrong) | in latch worlds (right) |
+|---|---|---|
+| Warm start | 0.37 | 0.32 |
+| RL on prediction | 0.54 | 0.49 |
+| RL on task success | 0.11 | 0.11 |
+
+RL moved a guess; it did not teach reading. On warm-start drafts the task-success reward does favour the right kind in
+both world types (latch: -0.52 in inventory worlds, +0.53 in latch worlds, in standard deviations), so the reward was
+informative and the policy could not condition on the log. Which way each arm drifted may be chance: one seed each.
+Part of the fault is the log: it settles the kind of finish in only 20 of 48 worlds.
+
+A third arm (prediction reward balanced over endings) was stopped by hand at step 1, because it started from the same warm
+start. Next: E3c, a second warm start on `seek_on` logs, with its bar registered in `experiments/e3_rl.py`.
+
 ## E4b rivals · How far does search alone get on missing concepts? (CPU, 2026-12-23)
 
 Written before any LLM answer existed. One object works or not under a hidden condition over history that r0, r1 and b

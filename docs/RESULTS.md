@@ -3,6 +3,30 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E0 · Can the Puppet use a perfect world model? (Qwen3.5-9B 4-bit, 2026-12-23)
+
+**v1 failed, v2 passed.** Level 0, 24 worlds per version, one three-action goal each, bars set before any run.
+
+- **v1 (0/24 with a perfect model, strict).** The Puppet ignored the prediction list and re-derived the rules from raw
+  transitions until it hit the 1200-token cap. Unfinished answers would have made "oracle beats no model" look like
+  truncation, so a forced final answer was added for every arm (Amendment 1), and the prompt was changed to put the
+  model next to the target and say to check it first (Amendment 2). v2 used fresh worlds and the same bars.
+
+| v2 arm (17 distinct graphs) | Win | Without the forced answer |
+|---|---|---|
+| perfect model, executed (list of predicted end states) | **24/24** | 23/24 |
+| perfect model, as rule text only | 14/24 | 8/24 |
+| no model, transitions only | 1/24 | 0/24 |
+| another world's model, executed | 0/24 | 0/24 |
+| CPU: brute-force synthesis / random plan | 0.96 / 0.03 | |
+
+- perfect - none = +0.958 [0.875, 1.000]; perfect - wrong world = +1.000. Bar was +0.25 with a lower bound above 0. **Pass.**
+- Running the symbolic model beats reading it: 24/24 vs 14/24 with identical rules.
+- Limits: the task becomes a lookup once predictions are given, and brute force also solves it. This shows the Puppet
+  can use a model, not that it is needed for choosing the plan.
+- Level 0 Architect with open-ended thinking (Ornith-1.5-9B): 14/14 drafts used 6000 tokens without an answer. Stopped.
+- Not done: rescoring the v1 answers with the forced ending. The server was shut down before it finished.
+
 ## E1b · Is there anything for a task reward to teach? (CPU, 2026-12-23)
 
 80 development worlds, 73 rule graphs, 128 exploration steps. For each world, 8 rule sets that ALL replay the log

@@ -17,18 +17,19 @@ import math
 import multiprocessing as mp
 import os
 import random
+import re
 import time
 
 import torch
 
-from experiments.e2_architect import PROMPT
-
 BASE = os.environ.get("LAE_BASE", "Qwen/Qwen2.5-Coder-1.5B-Instruct")
-ASK = PROMPT.split("First go through")[0] + "Write only the ```rules block."
+# The trained Architect needs no long instructions. A log row "r0=0 r1=1 b=0 t=0  ->  r0=1" becomes "0100 r0=1".
+ASK = "Objects: {names}. Each row: values of r0 r1 b t, then what activating changed.\n{evidence}\nWrite the rules."
+ROW = re.compile(r"^  r0=(\d) r1=(\d) b=(\d) t=(\d)  ->  ", re.M)
 
 
 def prompt_ids(tok, ex):
-    msg = [{"role": "user", "content": ASK.format(names=", ".join(ex["names"]), evidence=ex["evidence"], feedback="")}]
+    msg = [{"role": "user", "content": ASK.format(names=", ".join(ex["names"]), evidence=ROW.sub(r"\1\2\3\4 ", ex["evidence"]))}]
     return tok.apply_chat_template(msg, add_generation_prompt=True, tokenize=True, return_dict=False)
 
 
@@ -44,7 +45,7 @@ def load(adapter=None, train=True):
     for p in m.parameters():
         if p.requires_grad:
             p.data = p.data.float()  # adapters in fp32, frozen base in fp16
-    if train:
+    if train and os.environ.get("LAE_GC"):  # only if memory is short; it costs about a third in speed
         m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         m.enable_input_require_grads()
     return tok, m
@@ -125,11 +126,13 @@ def data(a):
 
 def sft(a):
     X = [json.loads(x) for x in open(f"{a.out}/train.jsonl")]
+    X = X[:len(X) // 2]  # the other half is kept for RL
     tok, m = load()
     rng, bs = random.Random(0), 8
     rows = [(prompt_ids(tok, x), tok(f"```rules\n{x['target']}\n```")["input_ids"] + [tok.eos_token_id]) for x in X]
-    total = min(a.steps, len(rows) // bs)
-    order, T, t = rng.sample(range(len(rows)), len(rows)), Trainer(m, 2e-4, total), time.time()
+    total = min(a.steps, 2 * len(rows) // bs)
+    order = [i for _ in range(2) for i in rng.sample(range(len(rows)), len(rows))]
+    T, t = Trainer(m, 2e-4, total), time.time()
     m.train()
     for s in range(total):
         b = [rows[i] for i in order[s * bs:(s + 1) * bs]]
@@ -148,7 +151,7 @@ def sft(a):
 def rl(a):
     from lax.rewards import reward
     X = [json.loads(x) for x in open(f"{a.out}/train.jsonl")]
-    X = X[-len(X) // 2:]  # worlds from the second half, mostly unseen in a short warm start
+    X = X[len(X) // 2:]  # worlds the warm start never saw
     tok, m = load(f"{a.ckpt}/sft")
     name = f"{a.reward}{a.seed}"
     T, t = Trainer(m, a.lr, a.steps, warm=3), time.time()

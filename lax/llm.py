@@ -26,10 +26,10 @@ def chat(model: str, prompt: str, *, max_tokens: int, temperature: float, seed: 
             "out": r["usage"]["completion_tokens"], "sec": round(time.time() - t, 2)}
 
 
-def force(model: str, prompt: str, partial: str, lead: str, regex: str) -> dict:
+def force(model: str, prompt: str, partial: str, lead: str, regex: str, max_tokens: int = 12) -> dict:
     """Continue a truncated answer with `lead` and let the model fill in only what `regex` allows."""
     body = {"model": model, "messages": [{"role": "user", "content": prompt}, {"role": "assistant", "content": partial + lead}],
-            "max_tokens": 12, "temperature": 0.0, "add_generation_prompt": False, "continue_final_message": True,
+            "max_tokens": max_tokens, "temperature": 0.0, "add_generation_prompt": False, "continue_final_message": True,
             "structured_outputs": {"regex": regex}, "chat_template_kwargs": {"enable_thinking": False}}
     req = urllib.request.Request(URL[model] + "/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=1800))

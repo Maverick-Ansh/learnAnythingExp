@@ -20,6 +20,13 @@ WRITE = re.compile(r"^(r0|r1|b|t|y)\s*(\+=|-=|=)\s*([0-3])$")
 LINE = re.compile(r"^([a-z]{3})\s*:\s*(?:if\s+(.+?)\s*)?->\s*(.+)$")
 
 
+def grammar(names) -> str:
+    """Regex for a complete rules block body, used for constrained decoding. It fixes the form, never the content."""
+    test = r"((r0|r1)(>=|==|<=)[0-2]|b==[01]|t(>=|==|<=)[0-3])"
+    write = r"((r0|r1)(\+=|-=)[12]|(r0|r1)=[0-2]|flip b|b=[01]|t=[0-3]|y=[12])"
+    return rf"(({'|'.join(names)}): (if {test}( and {test}){{0,2}} )?-> (nothing|{write}(, {write}){{0,3}})\n){{6,14}}```"
+
+
 def render(m: SWM, names) -> str:
     out = ["actions: " + " ".join(f"{a}={OPS[o]}" for a, o in enumerate(m.ops))]
     for tile, tests, writes in m.clauses:

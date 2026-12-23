@@ -72,3 +72,13 @@ def test_tile_planner_matches_primitive_search(fam):
                 s = w.step(lay, s, a)
             assert s[5] == 1
             assert tile_plan(m, lay, initial(lay), len(slow) - 1) is None
+
+
+def test_constrained_grammar_covers_every_true_model():
+    import re
+    rng = random.Random(4)
+    for fam in "ILT":
+        for _ in range(40):
+            w = sample_world(rng, fam)
+            body = rules.render(w.oracle(), w.names).split("\n", 1)[1]
+            assert re.fullmatch(rules.grammar(w.names), body + "\n```")

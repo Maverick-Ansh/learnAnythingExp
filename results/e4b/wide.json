@@ -1,0 +1,738 @@
+[
+ {
+  "id": "alternates-0",
+  "kind": "alternates",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "alternates-1",
+  "kind": "alternates",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "alternates-2",
+  "kind": "alternates",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "alternates-3",
+  "kind": "alternates",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "charged-0",
+  "kind": "charged",
+  "tier": "menu",
+  "fits": 4,
+  "acc": 0.9333333333333333,
+  "enum": 0.9333333333333333
+ },
+ {
+  "id": "charged-1",
+  "kind": "charged",
+  "tier": "menu",
+  "fits": 11,
+  "acc": 0.7333333333333334,
+  "enum": 0.7333333333333334
+ },
+ {
+  "id": "charged-2",
+  "kind": "charged",
+  "tier": "menu",
+  "fits": 7,
+  "acc": 0.8888888888888888,
+  "enum": 0.8888888888888888
+ },
+ {
+  "id": "charged-3",
+  "kind": "charged",
+  "tier": "menu",
+  "fits": 6,
+  "acc": 0.9342105263157895,
+  "enum": 0.9342105263157895
+ },
+ {
+  "id": "combo-0",
+  "kind": "combo",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "combo-1",
+  "kind": "combo",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "combo-2",
+  "kind": "combo",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "combo-3",
+  "kind": "combo",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "cooldown-0",
+  "kind": "cooldown",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "cooldown-1",
+  "kind": "cooldown",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "cooldown-2",
+  "kind": "cooldown",
+  "tier": "menu",
+  "fits": 4,
+  "acc": 0.9685185185185186,
+  "enum": 0.9685185185185186
+ },
+ {
+  "id": "cooldown-3",
+  "kind": "cooldown",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "clock-0",
+  "kind": "clock",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "clock-1",
+  "kind": "clock",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "clock-2",
+  "kind": "clock",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "clock-3",
+  "kind": "clock",
+  "tier": "menu",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "wears_out-0",
+  "kind": "wears_out",
+  "tier": "menu",
+  "fits": 4,
+  "acc": 0.9836601307189543,
+  "enum": 0.9836601307189543
+ },
+ {
+  "id": "wears_out-1",
+  "kind": "wears_out",
+  "tier": "menu",
+  "fits": 17,
+  "acc": 0.9941520467836258,
+  "enum": 0.9941520467836258
+ },
+ {
+  "id": "wears_out-2",
+  "kind": "wears_out",
+  "tier": "menu",
+  "fits": 7,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "wears_out-3",
+  "kind": "wears_out",
+  "tier": "menu",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "unlocked-0",
+  "kind": "unlocked",
+  "tier": "enum",
+  "fits": 8,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "unlocked-1",
+  "kind": "unlocked",
+  "tier": "enum",
+  "fits": 6,
+  "acc": 0.6944444444444444,
+  "enum": 0.6944444444444444
+ },
+ {
+  "id": "unlocked-2",
+  "kind": "unlocked",
+  "tier": "enum",
+  "fits": 14,
+  "acc": 0.9867549668874173,
+  "enum": 0.9867549668874173
+ },
+ {
+  "id": "unlocked-3",
+  "kind": "unlocked",
+  "tier": "enum",
+  "fits": 7,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "sum-0",
+  "kind": "sum",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "sum-1",
+  "kind": "sum",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "sum-2",
+  "kind": "sum",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "sum-3",
+  "kind": "sum",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "equal-0",
+  "kind": "equal",
+  "tier": "enum",
+  "fits": 4,
+  "acc": 0.8206521739130435,
+  "enum": 0.8206521739130435
+ },
+ {
+  "id": "equal-1",
+  "kind": "equal",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "equal-2",
+  "kind": "equal",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "equal-3",
+  "kind": "equal",
+  "tier": "enum",
+  "fits": 4,
+  "acc": 0.78125,
+  "enum": 0.78125
+ },
+ {
+  "id": "balance-0",
+  "kind": "balance",
+  "tier": "enum",
+  "fits": 3,
+  "acc": 0.8472222222222222,
+  "enum": 0.8472222222222222
+ },
+ {
+  "id": "balance-1",
+  "kind": "balance",
+  "tier": "enum",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "balance-2",
+  "kind": "balance",
+  "tier": "enum",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "balance-3",
+  "kind": "balance",
+  "tier": "enum",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "window-0",
+  "kind": "window",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "window-1",
+  "kind": "window",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "window-2",
+  "kind": "window",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "window-3",
+  "kind": "window",
+  "tier": "enum",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "double_ammo-0",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.9968944099378882,
+  "enum": 0.9968944099378882
+ },
+ {
+  "id": "double_ammo-1",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "double_ammo-2",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 178,
+  "acc": 0.9767441860465116,
+  "enum": 0.9767441860465116
+ },
+ {
+  "id": "double_ammo-3",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 10,
+  "acc": 0.47651006711409394,
+  "enum": 0.47651006711409394
+ },
+ {
+  "id": "double_ammo-4",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.1793103448275862,
+  "enum": 0.1793103448275862
+ },
+ {
+  "id": "double_ammo-5",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.9064327485380117,
+  "enum": 0.9064327485380117
+ },
+ {
+  "id": "double_ammo-6",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 5,
+  "acc": 0.18452380952380953,
+  "enum": 0.18452380952380953
+ },
+ {
+  "id": "double_ammo-7",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.46830985915492956,
+  "enum": 0.46830985915492956
+ },
+ {
+  "id": "double_ammo-8",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 5,
+  "acc": 0.46629213483146065,
+  "enum": 0.46629213483146065
+ },
+ {
+  "id": "double_ammo-9",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 272,
+  "acc": 0.4991989319092123,
+  "enum": 0.4991989319092123
+ },
+ {
+  "id": "double_ammo-10",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "double_ammo-11",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-0",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-1",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-2",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-3",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 0.5084745762711864,
+  "enum": 0.5084745762711864
+ },
+ {
+  "id": "drift-4",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.5141509433962264,
+  "enum": 0.5141509433962264
+ },
+ {
+  "id": "drift-5",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "drift-6",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "drift-7",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-8",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-9",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "drift-10",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "drift-11",
+  "kind": "drift",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "fresher-0",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 294,
+  "acc": 0.9333333333333333,
+  "enum": 0.9333333333333333
+ },
+ {
+  "id": "fresher-1",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 116,
+  "acc": 0.625,
+  "enum": 0.625
+ },
+ {
+  "id": "fresher-2",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 170,
+  "acc": 0.9222826086956522,
+  "enum": 0.9222826086956522
+ },
+ {
+  "id": "fresher-3",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 653,
+  "acc": 0.7086956521739131,
+  "enum": 0.7086956521739131
+ },
+ {
+  "id": "fresher-4",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 1026,
+  "acc": 0.5943164018796151,
+  "enum": 0.5943164018796151
+ },
+ {
+  "id": "fresher-5",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 153,
+  "acc": 0.609172482552343,
+  "enum": 0.609172482552343
+ },
+ {
+  "id": "fresher-6",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 21,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "fresher-7",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 393,
+  "acc": 0.7199507389162562,
+  "enum": 0.7199507389162562
+ },
+ {
+  "id": "fresher-8",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 24,
+  "acc": 0.8684865339578455,
+  "enum": 0.8684865339578455
+ },
+ {
+  "id": "fresher-9",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 0.5634920634920635,
+  "enum": 0.5634920634920635
+ },
+ {
+  "id": "fresher-10",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 70,
+  "acc": 0.8333333333333333,
+  "enum": 0.8333333333333333
+ },
+ {
+  "id": "fresher-11",
+  "kind": "fresher",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 0.881578947368421,
+  "enum": 0.881578947368421
+ },
+ {
+  "id": "budget-0",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 4,
+  "acc": 0.9736842105263158,
+  "enum": 0.9736842105263158
+ },
+ {
+  "id": "budget-1",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 5,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "budget-2",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 0.9671052631578947,
+  "enum": 0.9671052631578947
+ },
+ {
+  "id": "budget-3",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 661,
+  "acc": 0.994535519125683,
+  "enum": 0.994535519125683
+ },
+ {
+  "id": "budget-4",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 8,
+  "acc": 0.9370860927152318,
+  "enum": 0.5
+ },
+ {
+  "id": "budget-5",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 5,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "budget-6",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 70,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "budget-7",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "budget-8",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 0.9710982658959537,
+  "enum": 0.9710982658959537
+ },
+ {
+  "id": "budget-9",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 1,
+  "acc": 1.0,
+  "enum": 1.0
+ },
+ {
+  "id": "budget-10",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 2,
+  "acc": 1.0,
+  "enum": 0.5
+ },
+ {
+  "id": "budget-11",
+  "kind": "budget",
+  "tier": "deep",
+  "fits": 17,
+  "acc": 0.9411764705882353,
+  "enum": 0.5
+ }
+]

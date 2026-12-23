@@ -1,0 +1,11 @@
+{"step": 0, "win": 0.137, "fid": 0.751, "replay_ok": 0.141, "usable": 0.938, "signal": 1.0, "len": 108, "grad": 0.17, "sec": 45}
+{"step": 1, "win": 0.227, "fid": 0.816, "replay_ok": 0.25, "usable": 0.938, "signal": 1.0, "len": 108, "grad": 0.3, "sec": 89}
+{"step": 2, "win": 0.047, "fid": 0.841, "replay_ok": 0.156, "usable": 0.984, "signal": 1.0, "len": 109, "grad": 0.24, "sec": 134}
+{"step": 3, "win": 0.242, "fid": 0.805, "replay_ok": 0.328, "usable": 0.984, "signal": 1.0, "len": 103, "grad": 0.24, "sec": 179}
+{"step": 4, "win": 0.203, "fid": 0.86, "replay_ok": 0.453, "usable": 0.969, "signal": 1.0, "len": 117, "grad": 0.19, "sec": 225}
+{"step": 5, "win": 0.141, "fid": 0.717, "replay_ok": 0.203, "usable": 0.953, "signal": 1.0, "len": 107, "grad": 0.22, "sec": 268}
+{"step": 6, "win": 0.203, "fid": 0.741, "replay_ok": 0.375, "usable": 0.922, "signal": 1.0, "len": 111, "grad": 0.22, "sec": 310}
+{"step": 7, "win": 0.234, "fid": 0.775, "replay_ok": 0.219, "usable": 0.922, "signal": 1.0, "len": 109, "grad": 0.31, "sec": 353}
+{"step": 8, "win": 0.285, "fid": 0.794, "replay_ok": 0.344, "usable": 0.953, "signal": 1.0, "len": 108, "grad": 0.28, "sec": 394}
+{"step": 9, "win": 0.258, "fid": 0.755, "replay_ok": 0.422, "usable": 0.969, "signal": 1.0, "len": 109, "grad": 0.18, "sec": 435}
+{"step": 10, "win": 0.137, "fid": 0.804, "replay_ok": 0.25, "usable": 1.0, "signal": 1.0, "len": 106, "grad": 0.24, "sec": 477}

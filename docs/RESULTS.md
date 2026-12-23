@@ -3,6 +3,21 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E4b rivals · How far does search alone get on missing concepts? (CPU, 2026-12-23)
+
+Written before any LLM answer existed. One object works or not under a hidden condition over history that r0, r1 and b
+cannot explain. 92 worlds, 80-step logs. Solved = at least 98% balanced accuracy on 400 fresh steps.
+
+| Tier | Registered enumerator | Wider search |
+|---|---|---|
+| menu (24) | 0.79 | 0.79 |
+| enum (20) | 0.80 | 0.80 |
+| **deep (48)** | 0.19 [0.08, 0.31] | **0.46 [0.31, 0.60]** |
+
+The registered rival cannot express most deep concepts, so beating it alone would say little. The wider search always
+finds some explanation of the log. Its misses are wrong choices among explanations that fit, which is where a sense of
+what is plausible could help. **An LLM that proposes concepts should be judged against 0.46 on the deep tier.**
+
 ## E4a · Can short logs reveal a hidden, persistent state? (CPU, 2026-12-23)
 
 **Yes, given the right state language.** Each entity has one hidden bit changed by three unknown event tables. Evidence

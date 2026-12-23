@@ -3,6 +3,41 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E5b · Let the failed proof choose the next experiment (CPU, 2026-12-23)
+
+**Passed.** When a plan cannot be proved, some model that still fits the evidence breaks it. `prove` follows the plan
+closest to a proof, so it runs into exactly that disagreement. 64 steps, 160 fresh worlds, 160 rule graphs.
+
+| Explorer | Plans proved in every surviving model | Wins, library + robust | Proved but false |
+|---|---|---|---|
+| seek_on (E1c, no training knowledge) | 0.191 | 0.481 | 0 |
+| seek_lib (win in one model drawn from the library) | 0.422 | 0.700 | 0 |
+| **prove** (closest to a proof) | **0.566** | **0.791** | 0 |
+
+- Registered comparison, prove - seek_lib: **+0.144 [0.044, 0.244]** (bar: +0.08, lower bound above 0).
+- Wins: +0.091 [0.009, 0.175]. Inventory worlds +0.175 provable, latch worlds +0.113 [-0.037, 0.256], not settled alone.
+- The step budget was changed from 128 to 64 after the 48-world pilot, before any fresh world, because both library
+  explorers were near the ceiling at 128 (0.94 and 0.97). The advantage is for scarce experience.
+
+## E5 · What is a proof in a learned world model worth? (CPU, 2026-12-23)
+
+An agent proves a plan in its model, then runs it once in the real world with no replanning. 120 worlds, 240 tasks.
+
+| Plan proved in | Claims made | True | Fatal |
+|---|---|---|---|
+| the single likeliest model | 204 | 138 (0.66 [0.58, 0.75]) | 39 |
+| the nine likeliest models | 140 | 140 | 0 |
+| **every model that fits the evidence** (exact) | 141 | **141** | 0 |
+| every model, but the library lacks this kind of world | 14 of 120 | **0** | 14 |
+
+- **A proof in one learned model is weak evidence. A proof over all surviving models was never wrong, as long as the
+  truth was among them.** That condition held in all 120 worlds here because the library contains every building block.
+- **When the assumption is false the proofs are worthless**: 0 of 14 true, all fatal. The evidence contradicted the wrong
+  library outright in 50 of 60 such worlds, which is a usable alarm. The other 10 are where the false proofs come from.
+- Better exploration buys proofs: the E1c explorer makes 141 of 240 tasks provable, the old one 68 (+0.304 [0.200, 0.400]).
+- The library's own probabilities are not calibrated. Plans with a win mass of 0.18 really won 59% of the time.
+- `lax/certify.py` was checked against brute force over every combination of programs.
+
 ## E4b · Can a frozen 9B name the missing concept? (GPU, 2026-12-23)
 
 **No evidence that it helps, and it is clearly below a wider search.** Ornith-1.5-9B, brief reasoning, 4 drafts, numbers

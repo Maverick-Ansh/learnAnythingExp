@@ -3,6 +3,20 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E4a · Can short logs reveal a hidden, persistent state? (CPU, 2026-12-23)
+
+**Yes, given the right state language.** Each entity has one hidden bit changed by three unknown event tables. Evidence
+is 16 six-event histories on two entities. The test is five entities, in pairs that share recent events but end
+differently, so memoryless methods score 0.50. Astra's design, implemented twice independently with the same result.
+
+| Seeds | Accuracy | Complete |
+|---|---|---|
+| 0-99 (pilot) | 0.909 | 100/100 |
+| 100-199 (replication) | 0.919 | 100/100 |
+
+Bar was 0.80 with at least 90 complete. The solver enumerates 3136 candidates and is TOLD that a hidden bit exists.
+This shows the information is there. It does not show that any agent can invent the hidden bit.
+
 ## Corrections from Astra's audit (2026-12-23)
 
 Each was reproduced independently before being accepted.

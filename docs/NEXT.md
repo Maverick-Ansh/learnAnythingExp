@@ -36,3 +36,30 @@ Pre-register 128 unseen dynamics graphs, eight pairs each, two training seeds. A
 ## CPU falsifier · can short logs identify transferable memory?
 
 Python `Random(seed)`, seeds 0–99. Use `choice` over lexicographically ordered triples from 0–15 with some low bit set and some high bit clear. Zero all entity bits per history. Draw `op=randrange(3)`, then `i,j=sample(range(n),2)`. Set bit i to table op’s bit at index `2*z[i]+z[j]`. Filter triples on 16 six-event histories with two entities revealing only final `z[0]`. On five entities draw a shared three-event suffix then two independent nine-event prefixes. Keep opposite labels, 16 pairs within 256 attempts. Majority of survivors per history, half credit ties. Pilot scored 90.9% versus a 50% suffix ceiling. The replication gate required ≥80% and ≥90 complete seeds. Seeds 100–199 passed at 91.9% with all 100 complete. This establishes feasibility given the toy grammar. The Architect still has to discover the representation.
+
+## Builder's note · let the Architect invent the vocabulary and let search do the fitting
+
+Added by the builder after Astra's memo, before any RL result. Not yet tested.
+
+What the experiments say about roles:
+
+- The prompted 9B is careless with details: 7 of 24 worlds replayed fully, although the true rules always do (E2).
+- Symbolic search is careful with details but cannot leave its vocabulary (E1), and with a good vocabulary it is very
+  strong: 0.77 with counted rules (E3b), 0.91 on hidden memory when handed the right state language (E4a).
+- E4a cuts both ways. It shows hidden state is identifiable, and it shows a 3136-entry enumeration already solves it once
+  someone supplies the idea "each entity has one hidden bit". In any closed grammar we should expect search to win.
+
+So the open question is who supplies the idea. Proposed division of labour for the flagship:
+
+1. Search fits the log with the current vocabulary. If the best program still contradicts it, those contradictions go to
+   the Architect.
+2. The Architect emits a small **vocabulary extension**: a new hidden field, its scope and start value, or a new operator
+   or guard. It does not write the full rules.
+3. Search refits with the extension. Reward = gain in real task wins and held-out prediction, minus a cost per symbol.
+4. Accepted extensions join a library carried to the next environment.
+
+**Cheapest falsifier.** Remove one concept from the fitter (flip, wrap to zero, a second guard, the timer, a hidden bit),
+show the unexplained transitions, and ask for the missing concept. Compare the Architect with (a) a random extension,
+(b) trying a fixed menu of extensions in order at equal search time, (c) the true extension. If (b) matches the Architect,
+the LLM is again unnecessary and this idea should be dropped. Use concepts outside the menu for the real test, because
+that is the only place (b) cannot follow.

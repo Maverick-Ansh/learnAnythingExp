@@ -18,6 +18,11 @@ renamed and reordered. On manifest_dev2 (120 worlds), against the FIRST warm sta
   win, best+robust: >= +0.10 with 95% lower bound > 0
   evidence use = P(writes a latch finish | latch world) - P(... | inventory world) >= 0.30 (first warm start: -0.05)
 Both needed. The rival to beat after that is library+robust on the same logs.
+
+E3d (registered before any RL step from sft2): the same two rewards, now from a warm start that reads the evidence, on
+1200 worlds it never saw (`data3`, seeds 6000+). 60 steps, manifest_dev2, best+robust, paired over graphs:
+  joint - pred >= +0.05 with 95% lower bound > 0 -> task success teaches something prediction does not
+  joint - sft2 >= +0.05 with 95% lower bound > 0 -> RL is worth its cost.   Either is dropped if its upper bound < +0.05.
 """
 import argparse
 import json
@@ -132,19 +137,23 @@ def data(a):
     print(f"{len(keys)} examples in {time.time() - t:.0f}s")
 
 
-def data2(a):
-    """Stream new training worlds to train2.jsonl, leaving out any whose meaning is in an evaluation manifest."""
+def data2(a, name="train2", first=2000):
+    """Stream new training worlds to a file, leaving out any whose meaning is in an evaluation manifest."""
     from lax.rewards import EXPLORER, example, meaning
     assert EXPLORER == "seek_on"
     held = {meaning(k) for m in ("dev", "dev2", "held_combo", "held_family") for k in json.load(open(f"{a.out}/manifest_{m}.json"))}
     t, n = time.time(), 0
-    with mp.Pool(3) as pool, open(f"{a.out}/train2.jsonl", "w") as f:
-        for ex in pool.imap(example, [f"train/{f}/{i}" for i in range(2000, 2000 + a.n) for f in "IL"], chunksize=4):
+    with mp.Pool(3) as pool, open(f"{a.out}/{name}.jsonl", "w") as f:
+        for ex in pool.imap(example, [f"train/{f}/{i}" for i in range(first, first + a.n) for f in "IL"], chunksize=4):
             if ex["graph"] not in held:
                 f.write(json.dumps(ex) + "\n")
                 f.flush()
                 n += 1
-    open(f"{a.out}/train2.done", "w").write(f"{n} examples in {time.time() - t:.0f}s")
+    open(f"{a.out}/{name}.done", "w").write(f"{n} examples in {time.time() - t:.0f}s")
+
+
+def data3(a):
+    data2(a, "train3", 6000)
 
 
 def sft2(a):
@@ -209,10 +218,10 @@ def sft(a):
 
 def rl(a):
     from lax.rewards import reward
-    X = [json.loads(x) for x in open(f"{a.out}/train.jsonl")]
-    X = X[len(X) // 2:]  # worlds the warm start never saw
-    tok, m = load(f"{a.ckpt}/sft")
-    name = f"{a.reward}{a.seed}"
+    X = [json.loads(x) for x in open(f"{a.out}/{'train' if a.model == 'sft' else 'train3'}.jsonl")]
+    X = X[len(X) // 2:] if a.model == "sft" else X  # worlds the warm start never saw
+    tok, m = load(f"{a.ckpt}/{a.model}")
+    name = f"{a.reward}{a.seed}" + ("" if a.model == "sft" else f"_{a.model}")
     T, t = Trainer(m, a.lr, a.steps, warm=3), time.time()
     m.train()
     with mp.Pool(2) as pool:
@@ -272,7 +281,7 @@ def evaluate(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["data", "sft", "data2", "sft2", "rl", "eval"])
+    ap.add_argument("stage", choices=["data", "sft", "data2", "data3", "sft2", "rl", "eval"])
     ap.add_argument("--n", type=int, default=1200, help="worlds per family")
     ap.add_argument("--steps", type=int, default=250)
     ap.add_argument("--reward", choices=["pred", "pred3", "joint"], default="joint")
@@ -288,4 +297,4 @@ if __name__ == "__main__":
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(a.ckpt, exist_ok=True)
-    {"data": data, "sft": sft, "data2": data2, "sft2": sft2, "rl": rl, "eval": evaluate}[a.stage](a)
+    {"data": data, "sft": sft, "data2": data2, "data3": data3, "sft2": sft2, "rl": rl, "eval": evaluate}[a.stage](a)

@@ -3,6 +3,22 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E3d · Does RL on task success help once the Architect reads evidence? (GPU, 2026-12-23, half finished)
+
+**Not shown.** 60 RL steps from the second warm start, on 1200 worlds it never saw, scored on the same 120 development worlds.
+
+| Architect, best of 9 + robust | Win |
+|---|---|
+| Second warm start | 0.742 [0.667, 0.812] |
+| + RL, reward = prediction and task success (`joint`) | 0.762 [0.688, 0.838] |
+| + RL, reward = prediction only (`pred`) | trained, **not scored yet** |
+
+- joint - warm start: **+0.021 [-0.029, 0.075]**. The bar was +0.05 with a lower bound above 0, so it fails. The upper bound
+  is above +0.05, so by the registered rule it is not dropped either: it is inconclusive.
+- Against the rule library: -0.025 [-0.096, 0.046], still level.
+- The second registered comparison, joint - pred, needs `eval_pred0_sft2_dev2_seek_on.json`. If it is missing, rerun
+  `python -m experiments.e3_rl eval --model pred0_sft2 --split dev2` (about 15 minutes) with the adapter from Hugging Face.
+
 ## E3c · Teaching the Architect to read the evidence (GPU, 2026-12-23)
 
 **Passed both registered bars.** The first warm start wrote the same kind of finish whatever the log said. The second one

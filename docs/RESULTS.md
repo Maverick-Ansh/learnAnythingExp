@@ -3,6 +3,24 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E2b · Can the frozen 9B at least CHOOSE well? (2026-12-23)
+
+**No better than chance.** The fitter writes up to 8 rule sets that all replay the log; the Architect picks one. Same 80
+worlds, candidates and scoring layouts as E1b.
+
+| Pick | Win |
+|---|---|
+| simplest (default) | 0.113 [0.055, 0.178] |
+| random (average over candidates) | 0.145 [0.093, 0.199] |
+| **Ornith-1.5-9B, frozen** | **0.140 [0.072, 0.216]** |
+| best of the 8 | 0.346 [0.243, 0.445] |
+
+- pick - default = +0.027 [-0.027, 0.086]: fails the +0.10 bar. pick - random = -0.004 [-0.048, 0.044]: no signal, though
+  the interval is slightly too wide for the registered kill (upper bound < +0.03).
+- So E2's secondary hint, that the Architect has better instincts about win conditions, is **not supported**.
+- No answer was cut off and letters were spread out, so this is not a parsing or position artifact.
+- This is the untrained reference point for any selector trained with RL.
+
 ## E2 · Does an untrained 9B Architect beat the symbolic fitter? (Ornith-1.5-9B 4-bit, 2026-12-23)
 
 **No. The registered kill condition is met.** 24 development worlds, 24 graphs, same exploration log for both, four short

@@ -3,7 +3,7 @@
   box.py push                    copy lax/, experiments/, tests/ to /kaggle/working/lae
   box.py run "<python>"          run python in the notebook kernel and print its output
   box.py sh "<shell>"            run a shell command on the box
-  box.py pull <remote_dir> <dir> copy a small results directory back (this is the off-box checkpoint)
+  box.py pull [subdir ...]       copy results/ (or some of its subfolders) back: this is the off-box checkpoint
 
 Run with the colab-mcp tool's python, which has fastmcp. One scratch cell per LAEBOX_SLOT is reused.
 """
@@ -68,17 +68,15 @@ def main() -> None:
             f"tarfile.open(fileobj=io.BytesIO(base64.b64decode('{b}'))).extractall('/kaggle/working/lae',filter='data')\n"
             f"print('pushed {len(b)} b64 bytes')")))
     elif cmd == "pull":
-        remote, local = args
         text = asyncio.run(run(
-            "import base64,io,tarfile\n_b=io.BytesIO()\n"
-            f"with tarfile.open(fileobj=_b,mode='w:gz') as _t: _t.add({remote!r},arcname='.')\n"
+            "import base64,io,tarfile,os\n_b=io.BytesIO(); _r='/kaggle/working/lae/results'\n"
+            f"with tarfile.open(fileobj=_b,mode='w:gz') as _t:\n  for _d in ({args!r} or os.listdir(_r)): _t.add(_r+'/'+_d,arcname=_d)\n"
             "print('<<'+base64.b64encode(_b.getvalue()).decode()+'>>')"))
         m = re.search(r"<<([A-Za-z0-9+/=]*)>>", text)
         if not m:
             sys.exit("pull failed:\n" + text[-2000:])
-        pathlib.Path(local).mkdir(parents=True, exist_ok=True)
-        tarfile.open(fileobj=io.BytesIO(base64.b64decode(m[1]))).extractall(local, filter="data")
-        print(f"pulled {len(m[1])} b64 bytes into {local}")
+        tarfile.open(fileobj=io.BytesIO(base64.b64decode(m[1]))).extractall(ROOT / "results", filter="data")
+        print(f"pulled {len(m[1]) // 1024} KB")
     else:
         sys.exit(__doc__)
 

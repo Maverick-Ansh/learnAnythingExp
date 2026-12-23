@@ -8,7 +8,7 @@ import random
 from lax.explore import fit
 from lax.gridworld import SWM
 from lax.library import committee
-from lax.rewards import control, fidelity, world
+from lax.rewards import EXPLORER, control, fidelity, world
 
 
 def one(key):
@@ -34,7 +34,7 @@ if __name__ == "__main__":
     with mp.Pool(4) as pool:
         rows = pool.map(one, json.load(open(f"results/e3/manifest_{a.split}.json")), chunksize=4)
     os.makedirs("results/e3", exist_ok=True)
-    json.dump(rows, open(f"results/e3/library_{a.split}.json", "w"))
+    json.dump(rows, open(f"results/e3/library_{a.split}{'' if EXPLORER == 'disagree' else '_' + EXPLORER}.json", "w"))
     print(f"{a.split}: {len(rows)} worlds, {len({r['graph'] for r in rows})} graphs; library explains "
           f"{sum(r['explained'][0] for r in rows)}, templates explain {sum(r['explained'][1] for r in rows)}")
     for n in rows[0]["win"]:

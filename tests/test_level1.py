@@ -106,3 +106,18 @@ def test_reward_probes_do_not_depend_on_the_candidate():
     a, b = accuracy(w, lays[0], w.oracle()), accuracy(w, lays[0], empty)
     assert {k: len(v) for k, v in a.items()} == {k: len(v) for k, v in b.items()} and sum(map(len, a.values())) == 108
     assert balanced(a) == {"fid": 1.0, "fid3": 1.0} and balanced(b)["fid"] == 0.5
+
+
+def test_shuffled_example_is_the_same_world():
+    """Renaming and reordering the objects must keep every object's evidence with its own rules."""
+    import random
+    import re
+    from lax.rewards import example, shuffled
+    for key in ("train/I/7", "train/L/8"):
+        x = example(key)
+        y = shuffled(x, random.Random(3))
+
+        def pairs(e):
+            ev = {b.split(":", 1)[0]: b.split("\n", 1)[1] for b in re.split(r"\n(?=\w+:)", e["evidence"])}
+            return sorted((ev[n], tuple(r.split(":", 1)[1] for r in e["target"].split("\n") if r.startswith(n + ":"))) for n in e["names"])
+        assert pairs(x) == pairs(y) and sorted(x["names"]) == sorted(y["names"]) and x["evidence"] != y["evidence"]

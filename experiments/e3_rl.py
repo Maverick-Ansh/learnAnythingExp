@@ -11,6 +11,13 @@
 
 Registered: primary = win(joint) - win(pred), best+robust, paired over held_combo rule graphs.
 Pass >= +0.10 with 95% lower bound > 0. Kill if the upper bound < +0.05. Family T is evaluated once, last.
+
+E3c, second warm start (registered before it was trained; run everything with LAE_EXPLORER=seek_on). The first one wrote
+the same kind of finish whatever the evidence said. `sft2` streams 6000 new worlds, then repeats them with objects
+renamed and reordered. On manifest_dev2 (120 worlds), against the FIRST warm start reading the same new logs:
+  win, best+robust: >= +0.10 with 95% lower bound > 0
+  evidence use = P(writes a latch finish | latch world) - P(... | inventory world) >= 0.30 (first warm start: -0.05)
+Both needed. The rival to beat after that is library+robust on the same logs.
 """
 import argparse
 import json
@@ -125,6 +132,57 @@ def data(a):
     print(f"{len(keys)} examples in {time.time() - t:.0f}s")
 
 
+def data2(a):
+    """Stream new training worlds to train2.jsonl, leaving out any whose meaning is in an evaluation manifest."""
+    from lax.rewards import EXPLORER, example, meaning
+    assert EXPLORER == "seek_on"
+    held = {meaning(k) for m in ("dev", "dev2", "held_combo", "held_family") for k in json.load(open(f"{a.out}/manifest_{m}.json"))}
+    t, n = time.time(), 0
+    with mp.Pool(3) as pool, open(f"{a.out}/train2.jsonl", "w") as f:
+        for ex in pool.imap(example, [f"train/{f}/{i}" for i in range(2000, 2000 + a.n) for f in "IL"], chunksize=4):
+            if ex["graph"] not in held:
+                f.write(json.dumps(ex) + "\n")
+                f.flush()
+                n += 1
+    open(f"{a.out}/train2.done", "w").write(f"{n} examples in {time.time() - t:.0f}s")
+
+
+def sft2(a):
+    from lax.rewards import shuffled
+    tok, m = load()
+    rng, bs, rows, pool = random.Random(0), 8, [], []
+    T, t = Trainer(m, 2e-4, a.steps), time.time()
+    m.train()
+    src = open(f"{a.out}/train2.jsonl")
+
+    def batch():
+        while len(pool) < bs:
+            at, line = src.tell(), src.readline()
+            if line.endswith("\n"):
+                rows.append(json.loads(line))
+                pool.append(rows[-1])
+            elif os.path.exists(f"{a.out}/train2.done"):
+                pool.extend(rng.sample(rows, len(rows)))
+            else:
+                src.seek(at)
+                time.sleep(1)
+        out = [shuffled(pool.pop(0), rng) for _ in range(bs)]
+        return [(prompt_ids(tok, x), tok(f"```rules\n{x['target']}\n```")["input_ids"] + [tok.eos_token_id]) for x in out]
+    for s in range(a.steps):
+        b, tot = batch(), 0.0
+        for j in range(0, bs, 4):
+            lp, n = logprobs(m, tok, [p for p, _ in b[j:j + 4]], [o for _, o in b[j:j + 4]])
+            loss = -(lp.sum() / n.sum()) / 2
+            T.scale.scale(loss).backward()
+            tot += loss.item()
+        g = T.step()
+        if s % 25 == 0 or s == a.steps - 1:
+            log(f"{a.out}/sft2.jsonl", {"step": s, "loss": round(tot, 4), "grad": round(g, 2), "worlds": len(rows), "sec": round(time.time() - t)})
+        if (s + 1) % 250 == 0 or s == a.steps - 1:
+            m.save_pretrained(f"{a.ckpt}/sft2")
+            tok.save_pretrained(f"{a.ckpt}/sft2")
+
+
 def sft(a):
     X = [json.loads(x) for x in open(f"{a.out}/train.jsonl")]
     X = X[:len(X) // 2]  # the other half is kept for RL
@@ -191,7 +249,7 @@ def rl(a):
 
 
 def evaluate(a):
-    from lax.rewards import evaluate as score, example
+    from lax.rewards import EXPLORER, evaluate as score, example
     if a.split == "held_family" and not a.final:
         raise SystemExit("family T is evaluated once, with --final")
     keys = json.load(open(f"{a.out}/manifest_{a.split}.json"))
@@ -205,7 +263,7 @@ def evaluate(a):
         rows = pool.map(score, list(zip(keys, texts)))
     for r, x in zip(rows, texts):
         r["texts"] = x
-    json.dump(rows, open(f"{a.out}/eval_{a.model}_{a.split}.json", "w"))
+    json.dump(rows, open(f"{a.out}/eval_{a.model}_{a.split}{'' if EXPLORER == 'disagree' else '_' + EXPLORER}.json", "w"))
     from experiments.e1_cpu_pilot import ci
     print(f"== {a.model} on {a.split}: {len(rows)} worlds, usable {sum(r['usable'] for r in rows) / len(rows):.2f}")
     for n in rows[0]["win"]:
@@ -214,7 +272,7 @@ def evaluate(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["data", "sft", "rl", "eval"])
+    ap.add_argument("stage", choices=["data", "sft", "data2", "sft2", "rl", "eval"])
     ap.add_argument("--n", type=int, default=1200, help="worlds per family")
     ap.add_argument("--steps", type=int, default=250)
     ap.add_argument("--reward", choices=["pred", "pred3", "joint"], default="joint")
@@ -230,4 +288,4 @@ if __name__ == "__main__":
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(a.ckpt, exist_ok=True)
-    {"data": data, "sft": sft, "rl": rl, "eval": evaluate}[a.stage](a)
+    {"data": data, "sft": sft, "data2": data2, "sft2": sft2, "rl": rl, "eval": evaluate}[a.stage](a)

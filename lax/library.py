@@ -7,6 +7,7 @@ matching their six programs to the six tiles.
 """
 from __future__ import annotations
 
+import os
 import random
 from collections import Counter
 from functools import lru_cache
@@ -27,7 +28,7 @@ def training_worlds(n: int = 2400, seed: int = 0) -> tuple:
 
 
 @lru_cache(maxsize=4)
-def build(n: int = 2400, seed: int = 0):
+def build(n: int = int(os.environ.get("LAE_LIBRARY_N", 2400)), seed: int = 0):
     """Tile-program counts and whole-world templates from `n` TRAIN-split worlds (families I and L)."""
     worlds = [tuple(sorted(tile_programs(w.oracle()), key=repr)) for w in training_worlds(n, seed)]
     return Counter(p for w in worlds for p in w), Counter(worlds)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 from functools import lru_cache
 
 os.environ.setdefault("LAE_MARKS", "8,16,32")
@@ -36,6 +37,16 @@ def example(key: str) -> dict:
     w, mem, _ = world(key)
     return {"key": key, "names": list(w.names), "evidence": evidence(mem, w), "graph": w.meaning(),
             "target": rules.render(w.oracle(), w.names).split("\n", 1)[1]}
+
+
+def shuffled(x, rng):
+    """The same world with its objects listed in another order and their names swapped around."""
+    old = x["names"]
+    order, new = rng.sample(range(6), 6), rng.sample(old, 6)
+    ev = [b.split("\n", 1) for b in re.split(r"\n(?=\w+:)", x["evidence"])]
+    rule = {n: [r.split(":", 1)[1] for r in x["target"].split("\n") if r.startswith(n + ":")] for n in old}
+    return {"names": new, "evidence": "\n".join(f"{new[j]}:\n{ev[i][1]}" for j, i in enumerate(order)),
+            "target": "\n".join(f"{new[j]}:{r}" for j, i in enumerate(order) for r in rule[old[i]])}
 
 
 def accuracy(w, lay, m) -> dict:

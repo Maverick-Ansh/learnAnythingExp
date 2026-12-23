@@ -8,6 +8,11 @@ Amendment 1 (made after the `none` arm finished and before any model-based arm h
 the 1200-token cap without a plan, so the strict score measured truncation. Every answer without a plan, in every
 arm, now gets one constrained continuation "PLAN: x y z". `win` uses it; `strict` keeps the original scoring.
 
+Amendment 2: v1 FAILED the strict gate (0/24 with a perfect menu). The Puppet ignored the menu and re-derived the
+rules from the transitions until it ran out of tokens. The registered response is to fix consumption, so prompt v2
+puts start, target and model together and says, in EVERY arm, to check a supplied model before reasoning from
+transitions. v2 is scored on fresh worlds (--seed0 100) against the same bars.
+
 Arms, all with identical probes, start and goal:
   none         probes only
   oracle_menu  + endpoints predicted by the true rules          deranged_menu  + a same-family OTHER world's
@@ -38,6 +43,20 @@ Target state: {goal}
 Choose exactly three actions that turn the current state into the target state exactly. They run in order,
 with no feedback in between. Think briefly, then finish with one line in this form:
 PLAN: x y z"""
+PUPPET2 = TASK + """
+Current state: {start}
+Target state: {goal}
+{model}
+Choose exactly three actions that turn the current state into the target state exactly. They run in order,
+with no feedback in between.
+
+How to work: if a world model or rules are given above, use them first. With a list of predictions, find the
+line whose predicted final state equals the target and use that line's plan. Only if there is no model, or it
+does not contain the target, reason from the observed transitions. Be brief: at most a few short lines, then
+finish with one line in this form:
+PLAN: x y z"""
+PROMPT = {"v1": PUPPET, "v2": PUPPET2}
+VERSION = "v1"
 MENU = """
 A world model of this machine predicts where every three-action plan ends, starting from the current state.
 Format: predicted final state <- plan.
@@ -90,7 +109,7 @@ def parse_plan(text):
 
 
 def puppet_prompt(x, model_text):
-    return PUPPET.format(probes=show(x["probes"]), model=model_text, start=list(x["start"]), goal=list(x["goal"]))
+    return PROMPT[VERSION].format(probes=show(x["probes"]), model=model_text, start=list(x["start"]), goal=list(x["goal"]))
 
 
 def forced(x, model_text, partial):
@@ -143,8 +162,13 @@ def main():
     ap.add_argument("--arch-tokens", type=int, default=6000)
     ap.add_argument("--stage", default="all", choices=["puppet", "architect", "all"])
     ap.add_argument("--out", default="results/e0")
+    ap.add_argument("--prompt", default="v1", choices=list(PROMPT))
+    ap.add_argument("--seed0", type=int, default=0)
+    ap.add_argument("--arms", default="none,oracle_menu,deranged_menu,oracle_text")
     a = ap.parse_args()
-    X = [make_world(i, f, a.split) for f in a.families for i in range(a.worlds)]
+    global VERSION
+    VERSION = a.prompt
+    X = [make_world(i, f, a.split) for f in a.families for i in range(a.seed0, a.seed0 + a.worlds)]
     log = Log(f"{a.out}/calls.jsonl")
     wins, strict = {}, {}
 
@@ -173,12 +197,12 @@ def main():
             "best_fits_all_probes": sum(r["probe_errors"] == 0 for r in best.values()) / len(X)}
         print(json.dumps(summary["architect"]), flush=True)
     if a.stage in ("puppet", "all"):
-        arm("none", [""] * len(X))
-        arm("oracle_menu", [menu(x["w"].table(), x["start"]) for x in X])
-        arm("deranged_menu", [menu(x["other"].table(), x["start"]) for x in X])
-        arm("oracle_text", [TEXT.format(rows="\n".join(f"action {i}: {rule_text(r)}" for i, r in enumerate(x["w"].rules)))
-                            for x in X])
-        for b in ("none", "deranged_menu"):
+        texts = {"none": lambda x: "", "oracle_menu": lambda x: menu(x["w"].table(), x["start"]),
+                 "deranged_menu": lambda x: menu(x["other"].table(), x["start"]),
+                 "oracle_text": lambda x: TEXT.format(rows="\n".join(f"action {i}: {rule_text(r)}" for i, r in enumerate(x["w"].rules)))}
+        for n in a.arms.split(","):
+            arm(n, [texts[n](x) for x in X])
+        for b in {"none", "deranged_menu"} & set(wins):
             d = [int(p) - int(q) for p, q in zip(wins["oracle_menu"], wins[b])]
             c = ci(d)
             summary[f"oracle_menu-{b}"] = {"diff_ci": c, "graph_ci": graph_ci(X, d), "pass": c[0] >= .25 and c[1] > 0}

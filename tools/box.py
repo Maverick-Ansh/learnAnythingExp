@@ -70,7 +70,7 @@ def main() -> None:
     elif cmd == "pull":
         text = asyncio.run(run(
             "import base64,io,tarfile,os\n_b=io.BytesIO(); _r='/kaggle/working/lae/results'\n"
-            f"with tarfile.open(fileobj=_b,mode='w:gz') as _t:\n  for _d in ({args!r} or os.listdir(_r)): _t.add(_r+'/'+_d,arcname=_d)\n"
+            f"with tarfile.open(fileobj=_b,mode='w:gz') as _t:\n  for _d in ({args!r} or os.listdir(_r)): _t.add(_r+'/'+_d,arcname=_d,filter=lambda i: None if '/train' in i.name else i)\n"
             "print('<<'+base64.b64encode(_b.getvalue()).decode()+'>>')"))
         m = re.search(r"<<([A-Za-z0-9+/=]*)>>", text)
         if not m:

@@ -1,0 +1,2 @@
+{"step": 0, "win": 0.141, "fid": 0.755, "replay_ok": 0.141, "usable": 0.938, "fid3": 0.688, "win_varies": 0.75, "signal": 1.0, "len": 108, "grad": 0.18, "sec": 45}
+{"step": 1, "win": 0.246, "fid": 0.8, "replay_ok": 0.234, "usable": 0.938, "fid3": 0.733, "win_varies": 1.0, "signal": 1.0, "len": 108, "grad": 0.31, "sec": 88}

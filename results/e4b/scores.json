@@ -1,0 +1,1970 @@
+[
+ {
+  "id": "alternates-0",
+  "kind": "alternates",
+  "tier": "menu",
+  "rule": "count(self) % 2 == 0",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.49333333333333335,
+   "arch+fit": 0.5066666666666667,
+   "random+fit": 0.5800000000000001,
+   "shuffled+fit": 0.47333333333333333,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) < 99",
+   "count(self) < 6 or count(map) < 6",
+   "since(self) % 2 == 1"
+  ]
+ },
+ {
+  "id": "alternates-1",
+  "kind": "alternates",
+  "tier": "menu",
+  "rule": "count(self) % 2 == 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4941860465116279,
+   "arch+fit": 0.4941860465116279,
+   "random+fit": 0.5174418604651163,
+   "shuffled+fit": 0.5058139534883721,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(rab) <= 4 and count(dop) <= 5"
+  ]
+ },
+ {
+  "id": "alternates-2",
+  "kind": "alternates",
+  "tier": "menu",
+  "rule": "count(self) % 2 == 1",
+  "explained": true,
+  "acc": {
+   "arch_raw": 1.0,
+   "arch+fit": 1.0,
+   "random+fit": 0.5240963855421686,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) % 2 == 1",
+   "since(mab) % 2 == 1",
+   "since(rop) >= 6 or since(dip) >= 5 or since(bam) >= 3 or since(self) <= 2 or since(mab) >= 10"
+  ]
+ },
+ {
+  "id": "alternates-3",
+  "kind": "alternates",
+  "tier": "menu",
+  "rule": "count(self) % 2 == 0",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.49404761904761907,
+   "random+fit": 0.5416666666666666,
+   "shuffled+fit": 0.48214285714285715,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) == 1 or since(kal) >= 6 or since(kad) >= 6 or since(fov) >= 6 or since(tip) >= 6 or since(lop) >= 6",
+   "r0 >= 4"
+  ]
+ },
+ {
+  "id": "charged-0",
+  "kind": "charged",
+  "tier": "menu",
+  "rule": "count(doz) >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5333333333333333,
+   "arch+fit": 0.527735368956743,
+   "random+fit": 0.5534351145038168,
+   "shuffled+fit": 0.5305343511450382,
+   "menu": 0.9333333333333333,
+   "enum_full": 0.9333333333333333,
+   "arch else enum": 0.9333333333333333,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(doz) >= r0",
+   "since(doz) >= 3 and last == doz"
+  ]
+ },
+ {
+  "id": "charged-1",
+  "kind": "charged",
+  "tier": "menu",
+  "rule": "count(nim) >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5845238095238094,
+   "arch+fit": 0.5,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.375,
+   "menu": 0.7666666666666666,
+   "enum_full": 0.7333333333333334,
+   "arch else enum": 0.7333333333333334,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 7 and last != self",
+   "since(nim) <= 2"
+  ]
+ },
+ {
+  "id": "charged-2",
+  "kind": "charged",
+  "tier": "menu",
+  "rule": "count(zok) >= 2",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.3929093567251462,
+   "arch+fit": 0.8888888888888888,
+   "random+fit": 0.46381578947368424,
+   "shuffled+fit": 0.48976608187134507,
+   "menu": 0.8333333333333333,
+   "enum_full": 0.8888888888888888,
+   "arch else enum": 0.8888888888888888,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) >= 4",
+   "count(self) >= 4"
+  ]
+ },
+ {
+  "id": "charged-3",
+  "kind": "charged",
+  "tier": "menu",
+  "rule": "count(pud) >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.7138157894736843,
+   "arch+fit": 0.5460526315789473,
+   "random+fit": 0.875,
+   "shuffled+fit": 0.5,
+   "menu": 0.9342105263157895,
+   "enum_full": 0.9342105263157895,
+   "arch else enum": 0.9342105263157895,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b == 1",
+   "b >= 1",
+   "count(self) % 2 == 0",
+   "b + since(self) >= 8"
+  ]
+ },
+ {
+  "id": "combo-0",
+  "kind": "combo",
+  "tier": "menu",
+  "rule": "last == bot",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5275862068965518,
+   "arch+fit": 0.5,
+   "random+fit": 0.4724137931034483,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(bot) >= 2",
+   "count(self) > 0 and count(bot) > 0",
+   "not (count(self) % 2)"
+  ]
+ },
+ {
+  "id": "combo-1",
+  "kind": "combo",
+  "tier": "menu",
+  "rule": "last == mav",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5865066225165563,
+   "arch+fit": 0.5,
+   "random+fit": 0.5918874172185431,
+   "shuffled+fit": 0.9375,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(bam) >= 4"
+  ]
+ },
+ {
+  "id": "combo-2",
+  "kind": "combo",
+  "tier": "menu",
+  "rule": "last == ved",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.524233244982961,
+   "arch+fit": 0.9473684210526316,
+   "random+fit": 0.49640287769784175,
+   "shuffled+fit": 0.4447179098826202,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(zup) >= 9",
+   "count(ved) <= 4",
+   "(since(ses)%2==0) and (since(ved)%2==0)",
+   "since(ved) < 9"
+  ]
+ },
+ {
+  "id": "combo-3",
+  "kind": "combo",
+  "tier": "menu",
+  "rule": "last == bug",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.44951267056530214,
+   "arch+fit": 0.5,
+   "random+fit": 0.5189083820662768,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) <= 3"
+  ]
+ },
+ {
+  "id": "cooldown-0",
+  "kind": "cooldown",
+  "tier": "menu",
+  "rule": "since(self) >= 4",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.45033397974574446,
+   "arch+fit": 0.4957983193277311,
+   "random+fit": 0.5092652445593622,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "not b",
+   "count(self) < 10 and count(self) > 9"
+  ]
+ },
+ {
+  "id": "cooldown-1",
+  "kind": "cooldown",
+  "tier": "menu",
+  "rule": "since(self) >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.49137931034482757,
+   "arch+fit": 0.44982758620689656,
+   "random+fit": 0.495,
+   "shuffled+fit": 0.86,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) > count(muz) or count(self) > count(lim) or count(self) > count(tad) or count(self) > count(kus) or count(self) > count(bip)",
+   "count(self) % 2 == 1"
+  ]
+ },
+ {
+  "id": "cooldown-2",
+  "kind": "cooldown",
+  "tier": "menu",
+  "rule": "since(self) >= 5",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5376811594202899,
+   "arch+fit": 0.4958132045088567,
+   "random+fit": 0.5143317230273752,
+   "shuffled+fit": 0.5217391304347826,
+   "menu": 0.9685185185185186,
+   "enum_full": 0.9685185185185186,
+   "arch else enum": 0.9685185185185186,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b % 2 == 0",
+   "(count(self) % 2 == 0) and (since(self) % 2 == 1)",
+   "not since(fip) < since(self)",
+   "since(fud) >= 2"
+  ]
+ },
+ {
+  "id": "cooldown-3",
+  "kind": "cooldown",
+  "tier": "menu",
+  "rule": "since(self) >= 5",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.5,
+   "random+fit": 0.5097250167672703,
+   "shuffled+fit": 0.5600268276324614,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "kud % 2 == 1",
+   "last == self",
+   "(last != self) and (r0 == 1)"
+  ]
+ },
+ {
+  "id": "clock-0",
+  "kind": "clock",
+  "tier": "menu",
+  "rule": "step % 3 == 0",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.532507183908046,
+   "arch+fit": 0.4947916666666667,
+   "random+fit": 0.5034123563218391,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last != self",
+   "count(self) <= 21"
+  ]
+ },
+ {
+  "id": "clock-1",
+  "kind": "clock",
+  "tier": "menu",
+  "rule": "step % 3 == 0",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.4938709677419355,
+   "arch+fit": 1.0,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.4946236559139785,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) <= 3",
+   "step % 2 == 0"
+  ]
+ },
+ {
+  "id": "clock-2",
+  "kind": "clock",
+  "tier": "menu",
+  "rule": "step % 3 == 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5006441223832528,
+   "arch+fit": 0.5190821256038647,
+   "random+fit": 0.5262479871175523,
+   "shuffled+fit": 0.5092592592592593,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last != self",
+   "since(self) <= 10 and since(kur) <= 6 and r0 == 2 and r1 == 1"
+  ]
+ },
+ {
+  "id": "clock-3",
+  "kind": "clock",
+  "tier": "menu",
+  "rule": "step % 3 == 0",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.5,
+   "random+fit": 0.5139085337105139,
+   "shuffled+fit": 0.49504950495049505,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "sub > fen",
+   "count(fen) == 4 and count(sub) == 2 and count(nis) >= 1"
+  ]
+ },
+ {
+  "id": "wears_out-0",
+  "kind": "wears_out",
+  "tier": "menu",
+  "rule": "count(self) < 3",
+  "explained": true,
+  "acc": {
+   "arch_raw": 1.0,
+   "arch+fit": 1.0,
+   "random+fit": 0.6666666666666666,
+   "shuffled+fit": 1.0,
+   "menu": 1.0,
+   "enum_full": 0.9836601307189543,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) < 3",
+   "last == keb",
+   "since(self) <= 4"
+  ]
+ },
+ {
+  "id": "wears_out-1",
+  "kind": "wears_out",
+  "tier": "menu",
+  "rule": "count(self) < 3",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.6666666666666666,
+   "arch+fit": 0.6666666666666666,
+   "random+fit": 0.49122807017543857,
+   "shuffled+fit": 0.6637426900584795,
+   "menu": 1.0,
+   "enum_full": 0.9941520467836258,
+   "arch else enum": 0.6666666666666666,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) <= 2 and since(gar) <= 1",
+   "since(gar) == 1"
+  ]
+ },
+ {
+  "id": "wears_out-2",
+  "kind": "wears_out",
+  "tier": "menu",
+  "rule": "count(self) < 4",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4931972789115646,
+   "arch+fit": 0.5,
+   "random+fit": 0.625,
+   "shuffled+fit": 1.0,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(kad) == since(kad)",
+   "r1 == 0",
+   "count(pos)==2 and last==pos"
+  ]
+ },
+ {
+  "id": "wears_out-3",
+  "kind": "wears_out",
+  "tier": "menu",
+  "rule": "count(self) < 4",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.31666666666666665,
+   "arch+fit": 0.5,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.5,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r0 == 1",
+   "since(fol) <= 4"
+  ]
+ },
+ {
+  "id": "unlocked-0",
+  "kind": "unlocked",
+  "tier": "enum",
+  "rule": "count(buf) >= 1 and count(ves) >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5612244897959183,
+   "arch+fit": 0.5782312925170068,
+   "random+fit": 0.75,
+   "shuffled+fit": 0.5102040816326531,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 6 and since(nek) <= 5"
+  ]
+ },
+ {
+  "id": "unlocked-1",
+  "kind": "unlocked",
+  "tier": "enum",
+  "rule": "count(tut) >= 1 and count(ves) >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5379558948261238,
+   "arch+fit": 0.5,
+   "random+fit": 0.5555555555555556,
+   "shuffled+fit": 0.5,
+   "menu": 0.8194444444444444,
+   "enum_full": 0.6944444444444444,
+   "arch else enum": 0.6944444444444444,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r0 >= 1",
+   "since(self) >= 7"
+  ]
+ },
+ {
+  "id": "unlocked-2",
+  "kind": "unlocked",
+  "tier": "enum",
+  "rule": "count(kak) >= 1 and count(nun) >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.07947019867549669,
+   "arch+fit": 0.9536423841059603,
+   "random+fit": 0.9205298013245033,
+   "shuffled+fit": 0.5,
+   "menu": 0.9867549668874173,
+   "enum_full": 0.9867549668874173,
+   "arch else enum": 0.9867549668874173,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(det) == 1",
+   "count(self) >= 17",
+   "count(self) >= 3"
+  ]
+ },
+ {
+  "id": "unlocked-3",
+  "kind": "unlocked",
+  "tier": "enum",
+  "rule": "count(nut) >= 1 and count(gan) >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4642857142857143,
+   "arch+fit": 0.9756944444444444,
+   "random+fit": 0.16021825396825395,
+   "shuffled+fit": 0.7182539682539683,
+   "menu": 1.0,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "not (count(self) % 2)",
+   "count(self) - count(nat) >= 1"
+  ]
+ },
+ {
+  "id": "sum-0",
+  "kind": "sum",
+  "tier": "enum",
+  "rule": "r0 + r1 >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.7626231527093597,
+   "arch+fit": 0.9094827586206897,
+   "random+fit": 0.5464901477832512,
+   "shuffled+fit": 0.5009236453201971,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r0 > 0",
+   "r0 >= 1",
+   "(r1 % 2) == 0",
+   "r0+r1+b >= 2"
+  ]
+ },
+ {
+  "id": "sum-1",
+  "kind": "sum",
+  "tier": "enum",
+  "rule": "r0 + r1 >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.5,
+   "random+fit": 0.527027027027027,
+   "shuffled+fit": 0.5399727458550988,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": []
+ },
+ {
+  "id": "sum-2",
+  "kind": "sum",
+  "tier": "enum",
+  "rule": "r0 + r1 >= 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4430224403927069,
+   "arch+fit": 0.4886044880785414,
+   "random+fit": 0.5164796633941094,
+   "shuffled+fit": 0.5313814866760168,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) % 2 == 1 and step % 2 == 1",
+   "since(dul) >= 7",
+   "last == self"
+  ]
+ },
+ {
+  "id": "sum-3",
+  "kind": "sum",
+  "tier": "enum",
+  "rule": "r0 + r1 >= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.4957627118644068,
+   "random+fit": 0.49369114877589454,
+   "shuffled+fit": 0.5680790960451978,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b >= 2",
+   "count(self) == 17"
+  ]
+ },
+ {
+  "id": "equal-0",
+  "kind": "equal",
+  "tier": "enum",
+  "rule": "r0 == r1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.45934782608695657,
+   "arch+fit": 0.5134782608695652,
+   "random+fit": 0.5234782608695652,
+   "shuffled+fit": 0.4991304347826087,
+   "menu": 0.5,
+   "enum_full": 0.8206521739130435,
+   "arch else enum": 0.8206521739130435,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == gut",
+   "since(gut) <= 4 or (last == gut and since(gut) <= 7) or (last == self) or (last == mef) or (last == kum) or (last == tun)"
+  ]
+ },
+ {
+  "id": "equal-1",
+  "kind": "equal",
+  "tier": "enum",
+  "rule": "r0 == r1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4004362050163577,
+   "arch+fit": 0.48854961832061067,
+   "random+fit": 0.5827699018538712,
+   "shuffled+fit": 0.5533260632497273,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b % 2 == 1",
+   "(count(gad) == 1)",
+   "since(self) < 5"
+  ]
+ },
+ {
+  "id": "equal-2",
+  "kind": "equal",
+  "tier": "enum",
+  "rule": "r0 == r1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.48331489675516226,
+   "random+fit": 0.4355641592920354,
+   "shuffled+fit": 0.48202433628318586,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "self > since(self)",
+   "last == self and count(self) == 1",
+   "count(self) >= 13"
+  ]
+ },
+ {
+  "id": "equal-3",
+  "kind": "equal",
+  "tier": "enum",
+  "rule": "r0 == r1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5104166666666666,
+   "arch+fit": 0.5104166666666666,
+   "random+fit": 0.6458333333333334,
+   "shuffled+fit": 0.7708333333333333,
+   "menu": 0.5,
+   "enum_full": 0.78125,
+   "arch else enum": 0.78125,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) == since(len) or since(self) == since(mor)"
+  ]
+ },
+ {
+  "id": "balance-0",
+  "kind": "balance",
+  "tier": "enum",
+  "rule": "count(kom) > count(teb)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5052681992337165,
+   "arch+fit": 0.5555555555555556,
+   "random+fit": 0.5486590038314176,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.8472222222222222,
+   "arch else enum": 0.8472222222222222,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == self",
+   "count(self) <= 7"
+  ]
+ },
+ {
+  "id": "balance-1",
+  "kind": "balance",
+  "tier": "enum",
+  "rule": "count(fad) > count(nuk)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.020134228187919462,
+   "arch+fit": 0.04697986577181208,
+   "random+fit": 0.3825503355704698,
+   "shuffled+fit": 0.7516778523489933,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 3",
+   "count(self) - since(self) > 0"
+  ]
+ },
+ {
+  "id": "balance-2",
+  "kind": "balance",
+  "tier": "enum",
+  "rule": "count(rev) > count(zam)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5069313909774436,
+   "arch+fit": 0.5,
+   "random+fit": 0.48930921052631576,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) <= 6",
+   "since(self) <= 9",
+   "b % 2 == 0"
+  ]
+ },
+ {
+  "id": "balance-3",
+  "kind": "balance",
+  "tier": "enum",
+  "rule": "count(son) > count(tap)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.5865384615384616,
+   "random+fit": 0.5096153846153846,
+   "shuffled+fit": 0.4714046822742475,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(son) == 0",
+   "count(self) >= 9",
+   "since(self) % 2 == 1"
+  ]
+ },
+ {
+  "id": "window-0",
+  "kind": "window",
+  "tier": "enum",
+  "rule": "since(vab) <= 3",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.47000000000000003,
+   "arch+fit": 0.554,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.45399999999999996,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) <= 6",
+   "count(self) % 7 == 0",
+   "since(self) >= 2 and last == bin"
+  ]
+ },
+ {
+  "id": "window-1",
+  "kind": "window",
+  "tier": "enum",
+  "rule": "since(niz) <= 4",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.5071428571428571,
+   "arch+fit": 1.0,
+   "random+fit": 0.4561224489795918,
+   "shuffled+fit": 0.6071428571428571,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(niz) == 9 and last == niz",
+   "since(niz) > 99",
+   "since(self) <= 2"
+  ]
+ },
+ {
+  "id": "window-2",
+  "kind": "window",
+  "tier": "enum",
+  "rule": "since(zok) <= 5",
+  "explained": true,
+  "acc": {
+   "arch_raw": 1.0,
+   "arch+fit": 1.0,
+   "random+fit": 0.52506038647343,
+   "shuffled+fit": 0.45591787439613524,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(zok) <= 5",
+   "(last == zok) and (b == 1)"
+  ]
+ },
+ {
+  "id": "window-3",
+  "kind": "window",
+  "tier": "enum",
+  "rule": "since(vel) <= 4",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.5,
+   "random+fit": 1.0,
+   "shuffled+fit": 0.44777465918203685,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": []
+ },
+ {
+  "id": "double_ammo-0",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(ved) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.33540372670807456,
+   "arch+fit": 0.5,
+   "random+fit": 0.4937888198757764,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.9968944099378882,
+   "arch else enum": 0.9968944099378882,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == self and r1 <= 1",
+   "(r0 == 1) and (since(self) == 99)"
+  ]
+ },
+ {
+  "id": "double_ammo-1",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(tal) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.803921568627451,
+   "arch+fit": 0.37254901960784315,
+   "random+fit": 0.0392156862745098,
+   "shuffled+fit": 0.3464052287581699,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.37254901960784315,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) % 5 == 0 and (since(self) < 99)",
+   "since(self) % 2 == 1",
+   "r0 + r1 == b",
+   "since(tal) < count(tal)"
+  ]
+ },
+ {
+  "id": "double_ammo-2",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(pof) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.8953488372093024,
+   "arch+fit": 1.0,
+   "random+fit": 0.9186046511627907,
+   "shuffled+fit": 1.0,
+   "menu": 0.5,
+   "enum_full": 0.9767441860465116,
+   "arch else enum": 0.9767441860465116,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == pof and since(pof) == 1"
+  ]
+ },
+ {
+  "id": "double_ammo-3",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(nal) > count(self)",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.9496644295302014,
+   "arch+fit": 0.9496644295302014,
+   "random+fit": 0.8288590604026846,
+   "shuffled+fit": 0.5805369127516778,
+   "menu": 0.5,
+   "enum_full": 0.47651006711409394,
+   "arch else enum": 0.9496644295302014,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) < 16",
+   "last == nal and since(nal) == 1",
+   "since(nal) < since(self)"
+  ]
+ },
+ {
+  "id": "double_ammo-4",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(veg) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4482758620689655,
+   "arch+fit": 0.2896551724137931,
+   "random+fit": 0.0,
+   "shuffled+fit": 0.0,
+   "menu": 0.5,
+   "enum_full": 0.1793103448275862,
+   "arch else enum": 0.1793103448275862,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b == 0",
+   "since(kir) % 2 == 0 or since(sak) % 2 == 0"
+  ]
+ },
+ {
+  "id": "double_ammo-5",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(rib) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.7251461988304093,
+   "arch+fit": 0.5614035087719298,
+   "random+fit": 0.9649122807017544,
+   "shuffled+fit": 0.3216374269005848,
+   "menu": 0.5,
+   "enum_full": 0.9064327485380117,
+   "arch else enum": 0.9064327485380117,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == self and 2*b == 0",
+   "since(bit) > 0",
+   "since(rib) <= 10",
+   "since(self) < 7"
+  ]
+ },
+ {
+  "id": "double_ammo-6",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(rof) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.06547619047619048,
+   "arch+fit": 0.06547619047619048,
+   "random+fit": 0.041666666666666664,
+   "shuffled+fit": 0.0,
+   "menu": 0.5,
+   "enum_full": 0.18452380952380953,
+   "arch else enum": 0.18452380952380953,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 11",
+   "last == self and r0 == 1"
+  ]
+ },
+ {
+  "id": "double_ammo-7",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(gap) > count(self)",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.4823943661971831,
+   "arch+fit": 0.4647887323943662,
+   "random+fit": 0.47183098591549294,
+   "shuffled+fit": 0.5342509603072984,
+   "menu": 0.5,
+   "enum_full": 0.46830985915492956,
+   "arch else enum": 0.4647887323943662,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) <= 10 and (last == self or last == miv or last == rom) and since(gaz) >= 3",
+   "step <= 33"
+  ]
+ },
+ {
+  "id": "double_ammo-8",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(gap) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.398876404494382,
+   "arch+fit": 0.8258426966292135,
+   "random+fit": 0.9719101123595506,
+   "shuffled+fit": 0.34269662921348315,
+   "menu": 0.5,
+   "enum_full": 0.46629213483146065,
+   "arch else enum": 0.46629213483146065,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r1 >= 1",
+   "b % 3 == 0 or last != self",
+   "r1 == 2 and r0 >= 2"
+  ]
+ },
+ {
+  "id": "double_ammo-9",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(vom) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5411214953271029,
+   "arch+fit": 0.5,
+   "random+fit": 0.517890520694259,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.4991989319092123,
+   "arch else enum": 0.4991989319092123,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r0 == 1",
+   "not (r0 % 2)"
+  ]
+ },
+ {
+  "id": "double_ammo-10",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(taz) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.9041095890410958,
+   "arch+fit": 0.9041095890410958,
+   "random+fit": 0.958904109589041,
+   "shuffled+fit": 0.910958904109589,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.9041095890410958,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(roz)==4",
+   "self and since(pel) >= 3"
+  ]
+ },
+ {
+  "id": "double_ammo-11",
+  "kind": "double_ammo",
+  "tier": "deep",
+  "rule": "2 * count(ruv) > count(self)",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.44600366076876147,
+   "arch+fit": 0.5256253813300793,
+   "random+fit": 0.49328859060402686,
+   "shuffled+fit": 0.49328859060402686,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.5256253813300793,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) <= 5"
+  ]
+ },
+ {
+  "id": "drift-0",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(men)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.47132429614181437,
+   "arch+fit": 0.5019117135905458,
+   "random+fit": 0.49635036496350365,
+   "shuffled+fit": 0.5929787973583593,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.5019117135905458,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "(self == last) and (since(self) == 1) and (count(tab) % 2 == 0)",
+   "count(self) > count(zeg) and count(self) > count(tab) and count(self) > count(baz) and count(self) > count(zon) and count(self) > count(men)"
+  ]
+ },
+ {
+  "id": "drift-1",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(lap)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5256537570340947,
+   "arch+fit": 0.4546507778881165,
+   "random+fit": 0.45986428334988416,
+   "shuffled+fit": 0.4877523998675935,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.4546507778881165,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(lap) >= 11 and since(mer) >= since(lap)"
+  ]
+ },
+ {
+  "id": "drift-2",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(pus)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5190159574468085,
+   "arch+fit": 0.5,
+   "random+fit": 0.5074468085106383,
+   "shuffled+fit": 0.5196808510638298,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.5,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(mir) == 3",
+   "r1 <= 2"
+  ]
+ },
+ {
+  "id": "drift-3",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(raf)) % 3 == 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.6019441674975075,
+   "arch+fit": 0.5072283150548355,
+   "random+fit": 0.5035726154868727,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.5084745762711864,
+   "arch else enum": 0.5084745762711864,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r0 >= 1",
+   "count(raf) % 2 == 0"
+  ]
+ },
+ {
+  "id": "drift-4",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(pud)) % 3 == 0",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.44811320754716977,
+   "arch+fit": 0.4811320754716981,
+   "random+fit": 0.49056603773584906,
+   "shuffled+fit": 0.4669811320754717,
+   "menu": 0.5,
+   "enum_full": 0.5141509433962264,
+   "arch else enum": 0.5141509433962264,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) >= 3",
+   "since(self) >= 2",
+   "since(self) == r1",
+   "count(self) <= 1"
+  ]
+ },
+ {
+  "id": "drift-5",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(rez)) % 3 == 2",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.5506961259079903,
+   "arch+fit": 1.0,
+   "random+fit": 0.4848668280871671,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(dip) >= 6 and since(rez) >= 6 and since(zen) >= 6 and since(rig) >= 6",
+   "r0 < r1",
+   "r0 + r1 == 2"
+  ]
+ },
+ {
+  "id": "drift-6",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(bus)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.6317429615301956,
+   "arch+fit": 0.46658070062325385,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b % 2 == 1",
+   "count(self) >= 7 and koz >= 2",
+   "since(self) <= 2",
+   "count(bus) % 2 == 1"
+  ]
+ },
+ {
+  "id": "drift-7",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(noz)) % 3 == 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5094246031746031,
+   "arch+fit": 0.5094246031746031,
+   "random+fit": 0.4375,
+   "shuffled+fit": 0.4513888888888889,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.5094246031746031,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == piz or last == self and count(self) >= 7",
+   "r0>=2",
+   "r1 == 0"
+  ]
+ },
+ {
+  "id": "drift-8",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(fef)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.48959289868380773,
+   "arch+fit": 0.42133455769819406,
+   "random+fit": 0.5081114172023262,
+   "shuffled+fit": 0.46036118763391487,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.42133455769819406,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "(step % 9) >= 7 and count(self) >= 12 and r1 == 1",
+   "not(count(self) % 5 == 0) and not(count(self) % 5 == 1) and not(count(self) % 5 == 2) and not(count(self) % 5 == 4)",
+   "not(since(fef) + since(seg) % 4)"
+  ]
+ },
+ {
+  "id": "drift-9",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(kof)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5263157894736842,
+   "arch+fit": 0.47591952855110753,
+   "random+fit": 0.49624060150375937,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.47591952855110753,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(sor) != 0",
+   "r1 == 1",
+   "last == sor or last == vup or last == self"
+  ]
+ },
+ {
+  "id": "drift-10",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(rub)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 0.4997545409916544,
+   "random+fit": 0.4809360170184912,
+   "shuffled+fit": 0.48339060710194726,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "self % 2 == 1",
+   "count(self) >= count(vov)",
+   "since(vov) % 5 == 0",
+   "since(self) <= 26"
+  ]
+ },
+ {
+  "id": "drift-11",
+  "kind": "drift",
+  "tier": "deep",
+  "rule": "(r0 + count(gam)) % 3 == 2",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4957983193277311,
+   "arch+fit": 0.5,
+   "random+fit": 0.5504201680672269,
+   "shuffled+fit": 0.4346528084918178,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.5,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(rek) == 1 and last == rek",
+   "not (step-last) % 2",
+   "not (self % 2 == 0)"
+  ]
+ },
+ {
+  "id": "fresher-0",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(tud) < since(riv) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.29249512670565303,
+   "arch+fit": 0.707504873294347,
+   "random+fit": 0.6512670565302144,
+   "shuffled+fit": 0.5307992202729045,
+   "menu": 0.5,
+   "enum_full": 0.9333333333333333,
+   "arch else enum": 0.9333333333333333,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(riv) <= 7",
+   "since(nit) != 99 and step % 2 == 0 and b == 1"
+  ]
+ },
+ {
+  "id": "fresher-1",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(bam) < since(ged) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.46944444444444444,
+   "arch+fit": 0.5,
+   "random+fit": 0.4990740740740741,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.625,
+   "arch else enum": 0.625,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "r1 == 1",
+   "since(self) == 1 and since(mig) >= 6"
+  ]
+ },
+ {
+  "id": "fresher-2",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(kap) < since(piv) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.508695652173913,
+   "arch+fit": 0.508695652173913,
+   "random+fit": 0.508695652173913,
+   "shuffled+fit": 0.7086956521739131,
+   "menu": 0.5,
+   "enum_full": 0.9222826086956522,
+   "arch else enum": 0.9222826086956522,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "step >= 10",
+   "not since(kag) and not since(gor) and not since(kap) and not since(piv) and not since(bor)"
+  ]
+ },
+ {
+  "id": "fresher-3",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(bol) < since(zus) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5345050878815911,
+   "arch+fit": 0.6382978723404256,
+   "random+fit": 0.5371877890841813,
+   "shuffled+fit": 0.5652173913043478,
+   "menu": 0.5,
+   "enum_full": 0.7086956521739131,
+   "arch else enum": 0.7086956521739131,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) % 2 == 0",
+   "not((count(tav)+count(guv)+count(bol)+count(tul)+count(zus)) > since(self))",
+   "since(tav) <= 7 and since(guv) <= 7 and since(bol) <= 7"
+  ]
+ },
+ {
+  "id": "fresher-4",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(dos) < since(kol) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.40702618035354665,
+   "arch+fit": 0.5182367420004476,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.506041620049228,
+   "menu": 0.5,
+   "enum_full": 0.5943164018796151,
+   "arch else enum": 0.5943164018796151,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 20 or since(dos) >= 4",
+   "count(self) >= 5",
+   "r1 == 0 and last == dos"
+  ]
+ },
+ {
+  "id": "fresher-5",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(fag) < since(biv) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4708374875373878,
+   "arch+fit": 0.5064805583250249,
+   "random+fit": 0.5,
+   "shuffled+fit": 0.5670488534396809,
+   "menu": 0.5,
+   "enum_full": 0.609172482552343,
+   "arch else enum": 0.609172482552343,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) >= 11",
+   "count(nol) >= 2",
+   "since(self) >= 4"
+  ]
+ },
+ {
+  "id": "fresher-6",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(nes) < since(sas) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4892899061032864,
+   "arch+fit": 0.5,
+   "random+fit": 0.5162118544600939,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(nes) >= 3"
+  ]
+ },
+ {
+  "id": "fresher-7",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(tod) < since(fop) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.544663382594417,
+   "arch+fit": 0.4553366174055829,
+   "random+fit": 0.5517241379310345,
+   "shuffled+fit": 0.5517241379310345,
+   "menu": 0.5,
+   "enum_full": 0.7199507389162562,
+   "arch else enum": 0.7199507389162562,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) == 1",
+   "count(self) == 7",
+   "since(self) <= 9"
+  ]
+ },
+ {
+  "id": "fresher-8",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(nef) < since(kut) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5873829039812646,
+   "arch+fit": 0.5,
+   "random+fit": 0.49604800936768145,
+   "shuffled+fit": 0.5190281030444965,
+   "menu": 0.5,
+   "enum_full": 0.8684865339578455,
+   "arch else enum": 0.8684865339578455,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(kig) >= 6"
+  ]
+ },
+ {
+  "id": "fresher-9",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(gob) < since(dab) and r0 >= 1",
+  "explained": true,
+  "acc": {
+   "arch_raw": 0.503968253968254,
+   "arch+fit": 0.5634920634920635,
+   "random+fit": 0.5833333333333334,
+   "shuffled+fit": 0.49206349206349204,
+   "menu": 0.5634920634920635,
+   "enum_full": 0.5634920634920635,
+   "arch else enum": 0.5634920634920635,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(gob) < count(rep)",
+   "count(gob) <= 3"
+  ]
+ },
+ {
+  "id": "fresher-10",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(zus) < since(tob) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5114503816793893,
+   "arch+fit": 0.5190839694656488,
+   "random+fit": 0.5076335877862596,
+   "shuffled+fit": 0.7175572519083969,
+   "menu": 0.5,
+   "enum_full": 0.8333333333333333,
+   "arch else enum": 0.8333333333333333,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) > count(lad) and count(self) > count(tob) and count(self) > count(lur) and count(self) > count(zus) and count(self) > count(gem)",
+   "last == gem or since(self) == 1",
+   "count(self) >= 13",
+   "since(self) == 1"
+  ]
+ },
+ {
+  "id": "fresher-11",
+  "kind": "fresher",
+  "tier": "deep",
+  "rule": "since(nam) < since(buv) and r0 >= 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.4841430499325236,
+   "arch+fit": 0.4959514170040486,
+   "random+fit": 0.5307017543859649,
+   "shuffled+fit": 0.5,
+   "menu": 0.5,
+   "enum_full": 0.881578947368421,
+   "arch else enum": 0.881578947368421,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(sus) > 5",
+   "since(self) <= 13",
+   "since(self) <= 3"
+  ]
+ },
+ {
+  "id": "budget-0",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(res) + count(zat) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5855263157894737,
+   "arch+fit": 0.9407894736842105,
+   "random+fit": 1.0,
+   "shuffled+fit": 1.0,
+   "menu": 0.9539473684210527,
+   "enum_full": 0.9736842105263158,
+   "arch else enum": 0.9736842105263158,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "b >= 1",
+   "since(self) == 19"
+  ]
+ },
+ {
+  "id": "budget-1",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(zoz) + count(sof) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.3333333333333333,
+   "arch+fit": 0.891156462585034,
+   "random+fit": 0.9931972789115646,
+   "shuffled+fit": 0.9591836734693877,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) % 3 != 0",
+   "(r1 == 1) or (last == self and count(self) == count(pem))",
+   "since(zoz) < 99 and since(sof) < 99",
+   "r0 == 1"
+  ]
+ },
+ {
+  "id": "budget-2",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(kav) + count(nip) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 1.0,
+   "arch+fit": 1.0,
+   "random+fit": 0.9539473684210527,
+   "shuffled+fit": 1.0,
+   "menu": 0.5,
+   "enum_full": 0.9671052631578947,
+   "arch else enum": 0.9671052631578947,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self)==3 and r1==0 and b==0"
+  ]
+ },
+ {
+  "id": "budget-3",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(lag) + count(rup) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.9016393442622951,
+   "arch+fit": 0.994535519125683,
+   "random+fit": 0.9781420765027322,
+   "shuffled+fit": 0.9726775956284153,
+   "menu": 0.5,
+   "enum_full": 0.994535519125683,
+   "arch else enum": 0.994535519125683,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(tet) == 1",
+   "last == rup",
+   "count(self) == 2"
+  ]
+ },
+ {
+  "id": "budget-4",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(ret) + count(rok) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.23178807947019867,
+   "arch+fit": 0.8940397350993378,
+   "random+fit": 0.8807947019867549,
+   "shuffled+fit": 1.0,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.8940397350993378,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) <= 3",
+   "count(self) < 6",
+   "count(self) + count(ret) + count(liz) + count(don) + count(rok) + count(gep) <= 35"
+  ]
+ },
+ {
+  "id": "budget-5",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(bes) + count(laz) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.935064935064935,
+   "arch+fit": 0.8571428571428571,
+   "random+fit": 0.974025974025974,
+   "shuffled+fit": 0.8961038961038961,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.8571428571428571,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(bes) == 6",
+   "last == self"
+  ]
+ },
+ {
+  "id": "budget-6",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(dif) + count(zek) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.22695035460992907,
+   "arch+fit": 1.0,
+   "random+fit": 0.950354609929078,
+   "shuffled+fit": 1.0,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(dif) >= 8",
+   "count(fed) - count(dif) > 4",
+   "count(dif) >= 5 and count(fed) <= 1",
+   "count(dif) * since(fed) >= b"
+  ]
+ },
+ {
+  "id": "budget-7",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(beb) + count(nas) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.9937106918238994,
+   "arch+fit": 0.8867924528301887,
+   "random+fit": 1.0,
+   "shuffled+fit": 0.9559748427672956,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.8867924528301887,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) <= count(nas)",
+   "since(self) >= 2 and not r0"
+  ]
+ },
+ {
+  "id": "budget-8",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(goz) + count(gas) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.9826589595375722,
+   "arch+fit": 0.9826589595375722,
+   "random+fit": 0.9826589595375722,
+   "shuffled+fit": 1.0,
+   "menu": 0.5,
+   "enum_full": 0.9710982658959537,
+   "arch else enum": 0.9710982658959537,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "since(self) >= 10",
+   "count(gas) >= 2"
+  ]
+ },
+ {
+  "id": "budget-9",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(nas) + count(lag) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5806451612903226,
+   "arch+fit": 0.9806451612903225,
+   "random+fit": 0.8,
+   "shuffled+fit": 0.9612903225806452,
+   "menu": 0.5,
+   "enum_full": 1.0,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "last == self",
+   "count(self) > since(self) and last == self",
+   "last == lag and count(lag) % 3 == 0"
+  ]
+ },
+ {
+  "id": "budget-10",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(bup) + count(sur) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.49324324324324326,
+   "arch+fit": 0.7364864864864865,
+   "random+fit": 0.8108108108108109,
+   "shuffled+fit": 0.22972972972972974,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 0.7364864864864865,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "self == self and (r0 + r1 + b) <= 2",
+   "since(self) >= count(self)",
+   "step % 2 == 1"
+  ]
+ },
+ {
+  "id": "budget-11",
+  "kind": "budget",
+  "tier": "deep",
+  "rule": "count(bus) + count(sid) > count(self) + 1",
+  "explained": false,
+  "acc": {
+   "arch_raw": 0.5,
+   "arch+fit": 1.0,
+   "random+fit": 1.0,
+   "shuffled+fit": 0.9529411764705882,
+   "menu": 0.5,
+   "enum_full": 0.5,
+   "arch else enum": 1.0,
+   "oracle": 1.0
+  },
+  "proposals": [
+   "count(self) % 2 == 1"
+  ]
+ }
+]

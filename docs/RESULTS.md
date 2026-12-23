@@ -3,6 +3,26 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E4b · Can a frozen 9B name the missing concept? (GPU, 2026-12-23)
+
+**No evidence that it helps, and it is clearly below a wider search.** Ornith-1.5-9B, brief reasoning, 4 drafts, numbers
+tuned afterwards by search. 48 deep worlds, the same ones for every arm.
+
+| Deep tier | Solved |
+|---|---|
+| 9B concept + refit | 0.167 [0.062, 0.271] |
+| Another world's answer + refit | 0.125 [0.042, 0.229] |
+| Random condition + refit | 0.104 [0.021, 0.188] |
+| Registered enumerator | 0.188 [0.083, 0.312] |
+| **Wider search** | **0.458** |
+
+- Registered comparison, 9B - enumerator: -0.021 [-0.146, 0.104]. By the letter **inconclusive** (kill needed an upper bound
+  under 0.10). Against the wider search: **-0.292 [-0.458, -0.104]**.
+- Its answers are not reliably better than answers meant for a different world: +0.042 [-0.062, 0.146].
+- It solved 4 worlds the wider search missed. None of those 4 answers explains its whole log: they are close approximations.
+- **Harness caveat:** 146 of 368 drafts (40%) were rejected as unreadable, so this measures model plus format.
+- Scope: one frozen 4-bit 9B with short reasoning. Larger or trained models are untested.
+
 ## E1c · Trying to win while exploring (CPU, 2026-12-23)
 
 **Adopted.** The disagreement explorer never saw a success in more than half of its logs. `seek_on` spends half of its

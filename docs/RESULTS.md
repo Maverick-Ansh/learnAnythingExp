@@ -3,6 +3,26 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E3c · Teaching the Architect to read the evidence (GPU, 2026-12-23)
+
+**Passed both registered bars.** The first warm start wrote the same kind of finish whatever the log said. The second one
+got better logs (`seek_on`), 5950 training worlds instead of 1200, and objects renamed and reordered. Same 1.5B model,
+1500 steps, 51 minutes on one T4. Both read the same new logs of 120 development worlds never trained on.
+
+| Architect, best of 9 + robust | Win | Inventory | Latch | Evidence use |
+|---|---|---|---|---|
+| First warm start | 0.425 [0.342, 0.508] | 0.55 | 0.30 | 0.09 |
+| **Second warm start** | **0.742 [0.667, 0.812]** | 0.83 | 0.66 | **0.57** |
+| fitter + robust | 0.583 [0.500, 0.667] | | | |
+| rule library + robust | 0.787 [0.717, 0.854] | 0.79 | 0.78 | |
+
+- Win gain **+0.317 [0.212, 0.417]** (bar +0.10). Evidence use 0.57 (bar 0.30): the share of drafts that write a latch
+  finish in latch worlds minus the share in inventory worlds.
+- It now beats the untrained symbolic fitter (+0.158 [0.083, 0.237]) and is **level with the rule library**
+  (-0.046 [-0.117, 0.025]). It has not beaten the library.
+- Better logs, more worlds and shuffling were changed together, so their separate shares are unknown. The first warm
+  start gained little from the better logs alone (about 0.47 on the old logs, 0.43 here, on different worlds).
+
 ## E5b · Let the failed proof choose the next experiment (CPU, 2026-12-23)
 
 **Passed.** When a plan cannot be proved, some model that still fits the evidence breaks it. `prove` follows the plan

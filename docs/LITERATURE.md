@@ -30,7 +30,7 @@
 
 12. [Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search](https://arxiv.org/pdf/2405.15383) (May 2024). GIF-MCTS allocates search among generating, improving and fixing models on a benchmark with 18 RL environments, descriptions and trajectories. Count every repair and compare with equally many independent proposals to isolate search quality.
 
-13. [WorldCoder](https://arxiv.org/pdf/2402.12275) (Feb 2024, §§3–4). A synthesized transition and reward program must explain experience while allowing a planner to find a promising solution, with the authors acknowledging familiarity with Sokoban. Use real counterexamples and counterfactual mechanics to test how much comes from prior game knowledge.
+13. [WorldCoder](https://arxiv.org/pdf/2402.12275) (Feb 2024, §§2–3). A synthesized transition and reward program must explain experience while allowing a planner to find a promising solution, with the authors acknowledging familiarity with Sokoban. Use real counterexamples and counterfactual mechanics to test how much comes from prior game knowledge.
 
 ## Learning a useful artifact through feedback
 

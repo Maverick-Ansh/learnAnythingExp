@@ -4,6 +4,10 @@ Pre-registered (Astra, before any run): on 24 fresh worlds (12 A, 12 B), success
 minus success with (a) no model and (b) another world's model must each be >= 0.25 with a paired
 bootstrap 95% lower bound above 0. If not, fix how the Puppet consumes models before training anything.
 
+Amendment 1 (made after the `none` arm finished and before any model-based arm had): 24/24 `none` answers hit
+the 1200-token cap without a plan, so the strict score measured truncation. Every answer without a plan, in every
+arm, now gets one constrained continuation "PLAN: x y z". `win` uses it; `strict` keeps the original scoring.
+
 Arms, all with identical probes, start and goal:
   none         probes only
   oracle_menu  + endpoints predicted by the true rules          deranged_menu  + a same-family OTHER world's
@@ -17,7 +21,7 @@ import random
 import re
 
 from lax import swm
-from lax.llm import Log, chat
+from lax.llm import Log, chat, force
 from lax.tritworld import (K, TRIPLES, endpoint_menu, rollout, rule_text, sample_goal, sample_probes,
                            sample_world, synthesize)
 
@@ -85,9 +89,18 @@ def parse_plan(text):
     return tuple(map(int, m[-1])) if m else None
 
 
+def puppet_prompt(x, model_text):
+    return PUPPET.format(probes=show(x["probes"]), model=model_text, start=list(x["start"]), goal=list(x["goal"]))
+
+
+def forced(x, model_text, partial):
+    r = force("puppet", puppet_prompt(x, model_text), partial, "\n\nPLAN:", r" [0-3] [0-3] [0-3]")
+    plan = parse_plan("PLAN:" + r["text"])
+    return {**r, "plan": plan, "win": bool(plan) and rollout(x["w"].table(), x["start"], plan) == x["goal"]}
+
+
 def puppet(x, model_text, seed):
-    r = chat("puppet", PUPPET.format(probes=show(x["probes"]), model=model_text, start=list(x["start"]),
-                                     goal=list(x["goal"])), max_tokens=1200, temperature=0.0, seed=seed, think=False)
+    r = chat("puppet", puppet_prompt(x, model_text), max_tokens=1200, temperature=0.0, seed=seed, think=False)
     plan = parse_plan(r["text"])
     return {**r, "plan": plan, "win": bool(plan) and rollout(x["w"].table(), x["start"], plan) == x["goal"]}
 
@@ -113,6 +126,14 @@ def ci(d, n=4000):
     return [round(sum(d) / len(d), 3), round(b[int(.025 * n)], 3), round(b[int(.975 * n)], 3)]
 
 
+def graph_ci(X, d):
+    """Same contrast, resampling distinct rule graphs instead of worlds (relabelled worlds are not independent)."""
+    g = {}
+    for x, v in zip(X, d):
+        g.setdefault(x["w"].canonical(), []).append(v)
+    return ci([sum(v) / len(v) for v in g.values()]) + [f"{len(g)} graphs"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", type=int, default=12, help="per family")
@@ -125,12 +146,15 @@ def main():
     a = ap.parse_args()
     X = [make_world(i, f, a.split) for f in a.families for i in range(a.worlds)]
     log = Log(f"{a.out}/calls.jsonl")
-    wins = {}
+    wins, strict = {}, {}
 
     def arm(name, texts):
-        wins[name] = [r["win"] for r in log.run([(f"{name}/{x['id']}", (x, t, 0)) for x, t in zip(X, texts)], puppet)]
-        rows = [log.done[f"{name}/{x['id']}"] for x in X]
-        print(f"{name:14s} win {sum(wins[name])}/{len(X)}  unparsed {sum(r['plan'] is None for r in rows)}  "
+        rows = log.run([(f"{name}/{x['id']}", (x, t, 0)) for x, t in zip(X, texts)], puppet)
+        cut = [(x, t, r) for x, t, r in zip(X, texts, rows) if r["plan"] is None]
+        log.run([(f"forced/{r['key']}", (x, t, r["text"])) for x, t, r in cut], forced)
+        strict[name] = sum(r["win"] for r in rows) / len(X)
+        wins[name] = [log.done.get(f"forced/{r['key']}", r)["win"] for r in rows]
+        print(f"{name:14s} win {sum(wins[name])}/{len(X)}  strict {strict[name]:.3f}  no plan in time {len(cut)}  "
               f"mean out tokens {sum(r['out'] for r in rows) / len(rows):.0f}", flush=True)
 
     summary = {"worlds": len(X), "split": a.split}
@@ -157,7 +181,7 @@ def main():
         for b in ("none", "deranged_menu"):
             d = [int(p) - int(q) for p, q in zip(wins["oracle_menu"], wins[b])]
             c = ci(d)
-            summary[f"oracle_menu-{b}"] = {"diff_ci": c, "pass": c[0] >= .25 and c[1] > 0}
+            summary[f"oracle_menu-{b}"] = {"diff_ci": c, "graph_ci": graph_ci(X, d), "pass": c[0] >= .25 and c[1] > 0}
     if a.stage == "all":
         tabs = [swm.compile_table(best[x["id"]]["code"]) if best[x["id"]]["code"] and not best[x["id"]]["reject"]
                 else None for x in X]
@@ -177,6 +201,7 @@ def main():
         m = dict(endpoint_menu(synthesize(x["probes"], random.Random(0))[0], x["start"]))
         syn.append(x["goal"] in m and rollout(T, x["start"], m[x["goal"]]) == x["goal"])
     wins.update(cpu_random=rand, cpu_cycle=cyc, cpu_synth=syn)
+    summary["strict"] = strict
     summary["win_rate"] = {k: round(sum(v) / len(v), 3) for k, v in wins.items()}
     os.makedirs(a.out, exist_ok=True)
     json.dump(summary, open(f"{a.out}/summary.json", "w"), indent=1)

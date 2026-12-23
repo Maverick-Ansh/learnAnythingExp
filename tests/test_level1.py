@@ -1,0 +1,74 @@
+import random
+
+import pytest
+
+from lax import rules
+from lax.gridworld import CELLS, Layout, bfs_plan, initial, predict, sample_task, sample_world, tile_plan
+
+
+@pytest.mark.parametrize("fam", "ILT")
+def test_oracle_clauses_equal_the_independent_truth_everywhere(fam):
+    rng = random.Random(0)
+    for _ in range(12):
+        w = sample_world(rng, fam)
+        cells = rng.sample(range(CELLS), 11)
+        lay, m = Layout(frozenset(cells[:4]), tuple(cells[5:]), cells[4]), w.oracle()
+        for p in (*lay.tiles, lay.start):
+            for r0 in range(3):
+                for r1 in range(3):
+                    for b in range(2):
+                        for t in range(4):
+                            for y in range(3):
+                                for a in range(6):
+                                    s = (p, r0, r1, b, t, y)
+                                    assert predict(m, lay, s, a) == w.step(lay, s, a), (w.roles, s, a)
+
+
+@pytest.mark.parametrize("fam", "ILT")
+def test_layouts_are_solvable_within_bounds_and_text_roundtrips(fam):
+    rng = random.Random(1)
+    for i in range(4):
+        w, disc, tests, _ = sample_task(rng, fam, None)
+        lay = (disc, *tests)[i % 3]
+        plan = bfs_plan(lambda s, a: w.step(lay, s, a), initial(lay), 14)
+        assert 6 <= len(plan) <= 14
+        s = initial(lay)
+        for a in plan:
+            s = w.step(lay, s, a)
+        assert s[5] == 1
+        assert rules.parse(rules.render(w.oracle(), w.names), w.names) == w.oracle()
+
+
+def test_split_is_a_function_of_the_rule_graph_and_t_is_sealed():
+    rng, seen = random.Random(2), {}
+    for _ in range(1500):
+        w = sample_world(rng, rng.choice("ILT"))
+        assert seen.setdefault(w.canonical(), w.split()) == w.split()
+        assert (w.split() == "held_family") == (w.family == "T")
+    assert set(seen.values()) == {"train", "dev", "held_combo", "held_family"}
+
+
+OK = "actions: 0=north 1=south 2=east 3=west 4=activate 5=wait\n"
+
+
+@pytest.mark.parametrize("bad", ["", OK + "zuv: r0+=1", OK + "qqq: -> r0+=1", OK + "zuv: if __import__('os') -> y=1",
+                                 OK + "zuv: -> y=3", OK + "zuv: -> r0+=1, r0=0", OK + "zuv: -> b+=1",
+                                 "actions: 0=north 1=north 2=east 3=west 4=activate 5=wait", OK + "zuv: -> r0+=1\n" * 20])
+def test_malformed_models_are_rejected(bad):
+    with pytest.raises(rules.Reject):
+        rules.parse(bad, ("zuv", "mek", "qaz", "riv", "tof", "bex"))
+
+
+@pytest.mark.parametrize("fam", "ILT")
+def test_tile_planner_matches_primitive_search(fam):
+    rng = random.Random(3)
+    for _ in range(4):
+        w, disc, tests, _ = sample_task(rng, fam, None)
+        for lay in (disc, *tests):
+            m, s = w.oracle(), initial(lay)
+            fast, slow = tile_plan(m, lay, s, 16), bfs_plan(lambda x, a: w.step(lay, x, a), s, 16)
+            assert len(fast) == len(slow)
+            for a in fast:
+                s = w.step(lay, s, a)
+            assert s[5] == 1
+            assert tile_plan(m, lay, initial(lay), len(slow) - 1) is None

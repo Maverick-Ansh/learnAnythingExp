@@ -3,6 +3,28 @@
 Newest first. Intervals are paired bootstrap 95% over distinct rule graphs unless noted. Hardware: Kaggle 2x T4.
 Held-out splits (`held_combo`, `held_family` T) have not been opened by any experiment below.
 
+## E2 · Does an untrained 9B Architect beat the symbolic fitter? (Ornith-1.5-9B 4-bit, 2026-12-23)
+
+**No. The registered kill condition is met.** 24 development worlds, 24 graphs, same exploration log for both, four short
+drafts plus one repair, CPU planner for control.
+
+| Model | Win | Real effects predicted |
+|---|---|---|
+| Architect, best draft | 0.188 [0.042, 0.354] | 0.69 |
+| Architect, drafts as committee (primary) | 0.208 [0.062, 0.375] | 0.69 |
+| fitter, single simplest model | 0.000 | 0.85 |
+| fitter, committee | **0.396 [0.208, 0.583]** | 0.85 |
+| Architect + fitter committee | 0.333 [0.167, 0.521] | |
+| Architect's rules for another world | 0.021 | 0.11 |
+| true rules | 1.000 | 1.00 |
+
+- Primary, Architect - fitter (both committees) = **-0.188 [-0.333, -0.062]**. Bar was +0.08, kill below +0.02.
+- Secondary: as single models the Architect wins more, +0.188 [0.042, 0.354], with LOWER prediction accuracy. Worth
+  following up, not a headline: it is one of several secondary contrasts on 24 worlds.
+- Syntax was a real cost: 36/96 free-form drafts were readable, 82/96 with grammar-constrained decoding. The first
+  scoring rule would have given the Architect 0.042.
+- Only 7/24 worlds ended with rules that replay the whole log, although the true rules always do.
+
 ## E0 · Can the Puppet use a perfect world model? (Qwen3.5-9B 4-bit, 2026-12-23)
 
 **v1 failed, v2 passed.** Level 0, 24 worlds per version, one three-action goal each, bars set before any run.

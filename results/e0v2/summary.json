@@ -1,0 +1,47 @@
+{
+ "worlds": 24,
+ "split": "train",
+ "oracle_menu-none": {
+  "diff_ci": [
+   0.958,
+   0.875,
+   1.0
+  ],
+  "graph_ci": [
+   0.941,
+   0.824,
+   1.0,
+   "17 graphs"
+  ],
+  "pass": true
+ },
+ "oracle_menu-deranged_menu": {
+  "diff_ci": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "graph_ci": [
+   1.0,
+   1.0,
+   1.0,
+   "17 graphs"
+  ],
+  "pass": true
+ },
+ "strict": {
+  "none": 0.0,
+  "oracle_menu": 0.9583333333333334,
+  "deranged_menu": 0.0,
+  "oracle_text": 0.3333333333333333
+ },
+ "win_rate": {
+  "none": 0.042,
+  "oracle_menu": 1.0,
+  "deranged_menu": 0.0,
+  "oracle_text": 0.583,
+  "cpu_random": 0.03,
+  "cpu_cycle": 0.0,
+  "cpu_synth": 0.958
+ }
+}

@@ -18,8 +18,8 @@ from lax.explore import explore, fit  # noqa: E402
 from lax.gridworld import predict, sample_task  # noqa: E402
 
 
-def one(job):
-    seed, fam, budget = job
+def candidates(seed, fam, budget):
+    """(world, memory, 4 layouts, up to 8 distinct programs that replay the log perfectly; index 0 = simplest)."""
     rng = random.Random(f"e1b-{seed}-{fam}")
     w, disc, lays, _ = sample_task(rng, fam, "dev", n_test=4)
     mem, _, _ = explore(lambda s, a: w.step(disc, s, a), disc, "disagree", rng, budget=budget)
@@ -30,6 +30,12 @@ def one(job):
             C.append(m)
         if len(C) == 8:
             break
+    return w, mem, lays, C
+
+
+def one(job):
+    seed, fam, budget = job
+    w, mem, lays, C = candidates(seed, fam, budget)
     U = [[control(w, t, [m], random.Random(seed)) for t in lays] for m in C]
     P = [sum(fidelity(w, lays[:2], m, random.Random(seed))) / 2 for m in C]
     rew, test = [sum(u[:2]) / 2 for u in U], [sum(u[2:]) / 2 for u in U]

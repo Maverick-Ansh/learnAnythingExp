@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "I-0",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"b\", 1], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 1.0,
+   "arch+robust": 1.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.71875,
+    1.0
+   ],
+   "arch": [
+    0.8125,
+    1.0
+   ],
+   "arch+robust": [
+    0.8125,
+    1.0
+   ],
+   "hybrid": [
+    0.8125,
+    1.0
+   ],
+   "fitter": [
+    0.71875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.71875,
+    1.0
+   ],
+   "shuffled": [
+    0.046875,
+    0.875
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "I-1",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 0], [\"h\", 1], [\"lose\", 0]]], [\"receiver\", [[\"a\", 2], [\"b\", 2], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.59375,
+    1.0
+   ],
+   "arch": [
+    0.59375,
+    1.0
+   ],
+   "arch+robust": [
+    0.59375,
+    1.0
+   ],
+   "hybrid": [
+    0.59375,
+    1.0
+   ],
+   "fitter": [
+    0.765625,
+    1.0
+   ],
+   "fitter+robust": [
+    0.765625,
+    1.0
+   ],
+   "shuffled": [
+    0.15625,
+    0.328125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 3
+ },
+ {
+  "id": "I-2",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 0]]], [\"receiver\", [[\"a\", 2], [\"b\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.484375,
+    1.0
+   ],
+   "arch": [
+    0.46875,
+    1.0
+   ],
+   "arch+robust": [
+    0.46875,
+    1.0
+   ],
+   "hybrid": [
+    0.46875,
+    1.0
+   ],
+   "fitter": [
+    0.734375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.734375,
+    1.0
+   ],
+   "shuffled": [
+    0.078125,
+    0.578125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 4
+ },
+ {
+  "id": "I-3",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 0]]], [\"receiver\", [[\"a\", 1], [\"b\", 2], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 1.0,
+   "arch+robust": 0.5,
+   "hybrid": 0.5,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.640625,
+    0.9375
+   ],
+   "arch": [
+    0.65625,
+    0.9375
+   ],
+   "arch+robust": [
+    0.65625,
+    0.9375
+   ],
+   "hybrid": [
+    0.65625,
+    0.9375
+   ],
+   "fitter": [
+    0.78125,
+    0.875
+   ],
+   "fitter+robust": [
+    0.78125,
+    0.875
+   ],
+   "shuffled": [
+    0.09375,
+    0.59375
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "I-4",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"b\", 1], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.65625,
+    1.0
+   ],
+   "arch": [
+    0.65625,
+    1.0
+   ],
+   "arch+robust": [
+    0.65625,
+    1.0
+   ],
+   "hybrid": [
+    0.65625,
+    1.0
+   ],
+   "fitter": [
+    0.921875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.921875,
+    1.0
+   ],
+   "shuffled": [
+    0.09375,
+    0.078125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 2
+ },
+ {
+  "id": "I-5",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"b\", 2], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.734375,
+    0.953125
+   ],
+   "arch": [
+    0.671875,
+    1.0
+   ],
+   "arch+robust": [
+    0.671875,
+    1.0
+   ],
+   "hybrid": [
+    0.671875,
+    1.0
+   ],
+   "fitter": [
+    0.859375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.859375,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.234375
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "I-6",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"b\", 2], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.640625,
+    1.0
+   ],
+   "arch": [
+    0.78125,
+    1.0
+   ],
+   "arch+robust": [
+    0.78125,
+    1.0
+   ],
+   "hybrid": [
+    0.78125,
+    1.0
+   ],
+   "fitter": [
+    0.84375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.84375,
+    1.0
+   ],
+   "shuffled": [
+    0.109375,
+    0.09375
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "I-7",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 0]]], [\"receiver\", [[\"a\", 1], [\"b\", 2], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.59375,
+    1.0
+   ],
+   "arch": [
+    0.6875,
+    1.0
+   ],
+   "arch+robust": [
+    0.6875,
+    1.0
+   ],
+   "hybrid": [
+    0.6875,
+    1.0
+   ],
+   "fitter": [
+    0.796875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.796875,
+    1.0
+   ],
+   "shuffled": [
+    0.015625,
+    0.75
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "I-8",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"b\", 2], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.671875,
+    0.921875
+   ],
+   "arch": [
+    0.78125,
+    1.0
+   ],
+   "arch+robust": [
+    0.78125,
+    1.0
+   ],
+   "hybrid": [
+    0.78125,
+    1.0
+   ],
+   "fitter": [
+    0.984375,
+    0.71875
+   ],
+   "fitter+robust": [
+    0.984375,
+    0.71875
+   ],
+   "shuffled": [
+    0.3125,
+    0.6875
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "I-9",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 0]]], [\"receiver\", [[\"a\", 2], [\"b\", 2], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.703125,
+    0.953125
+   ],
+   "arch": [
+    0.96875,
+    0.90625
+   ],
+   "arch+robust": [
+    0.96875,
+    0.90625
+   ],
+   "hybrid": [
+    0.96875,
+    0.90625
+   ],
+   "fitter": [
+    1.0,
+    1.0
+   ],
+   "fitter+robust": [
+    1.0,
+    1.0
+   ],
+   "shuffled": [
+    0.46875,
+    0.546875
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 2
+ },
+ {
+  "id": "I-10",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"b\", 1], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.5,
+   "arch+robust": 0.5,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.46875,
+    0.96875
+   ],
+   "arch": [
+    0.71875,
+    1.0
+   ],
+   "arch+robust": [
+    0.71875,
+    1.0
+   ],
+   "hybrid": [
+    0.71875,
+    1.0
+   ],
+   "fitter": [
+    0.71875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.71875,
+    1.0
+   ],
+   "shuffled": [
+    0.046875,
+    0.546875
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "I-11",
+  "graph": "I[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"b\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.703125,
+    1.0
+   ],
+   "arch": [
+    0.65625,
+    0.9375
+   ],
+   "arch+robust": [
+    0.65625,
+    0.9375
+   ],
+   "hybrid": [
+    0.65625,
+    0.9375
+   ],
+   "fitter": [
+    0.890625,
+    1.0
+   ],
+   "fitter+robust": [
+    0.890625,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.140625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "L-0",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"ch\", 1], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.546875,
+    0.609375
+   ],
+   "arch": [
+    0.703125,
+    1.0
+   ],
+   "arch+robust": [
+    0.703125,
+    1.0
+   ],
+   "hybrid": [
+    0.703125,
+    1.0
+   ],
+   "fitter": [
+    0.921875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.921875,
+    1.0
+   ],
+   "shuffled": [
+    0.140625,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 3
+ },
+ {
+  "id": "L-1",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"ch\", 0], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.59375,
+    1.0
+   ],
+   "arch": [
+    0.671875,
+    1.0
+   ],
+   "arch+robust": [
+    0.671875,
+    1.0
+   ],
+   "hybrid": [
+    0.671875,
+    1.0
+   ],
+   "fitter": [
+    0.875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.875,
+    1.0
+   ],
+   "shuffled": [
+    0.203125,
+    0.40625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "L-2",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 0]]], [\"receiver\", [[\"a\", 1], [\"ch\", 1], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.5,
+   "fitter": 0.0,
+   "fitter+robust": 0.5,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.0,
+    1.0
+   ],
+   "arch": [
+    0.546875,
+    1.0
+   ],
+   "arch+robust": [
+    0.546875,
+    1.0
+   ],
+   "hybrid": [
+    0.546875,
+    1.0
+   ],
+   "fitter": [
+    0.6875,
+    1.0
+   ],
+   "fitter+robust": [
+    0.6875,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.40625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "L-3",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 1], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 0]]], [\"receiver\", [[\"a\", 2], [\"ch\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.578125,
+    0.921875
+   ],
+   "arch": [
+    0.828125,
+    1.0
+   ],
+   "arch+robust": [
+    0.828125,
+    1.0
+   ],
+   "hybrid": [
+    0.828125,
+    1.0
+   ],
+   "fitter": [
+    0.953125,
+    0.8125
+   ],
+   "fitter+robust": [
+    0.953125,
+    0.8125
+   ],
+   "shuffled": [
+    0.15625,
+    0.453125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "L-4",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"ch\", 0], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 1.0,
+   "arch+robust": 1.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.0,
+    1.0
+   ],
+   "arch": [
+    0.703125,
+    1.0
+   ],
+   "arch+robust": [
+    0.703125,
+    1.0
+   ],
+   "hybrid": [
+    0.703125,
+    1.0
+   ],
+   "fitter": [
+    0.859375,
+    0.859375
+   ],
+   "fitter+robust": [
+    0.859375,
+    0.859375
+   ],
+   "shuffled": [
+    0.34375,
+    0.484375
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "L-5",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"ch\", 0], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.625,
+    0.890625
+   ],
+   "arch": [
+    0.890625,
+    0.953125
+   ],
+   "arch+robust": [
+    0.890625,
+    0.953125
+   ],
+   "hybrid": [
+    0.890625,
+    0.953125
+   ],
+   "fitter": [
+    0.984375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.984375,
+    1.0
+   ],
+   "shuffled": [
+    0.15625,
+    0.984375
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "L-6",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 1], [\"k\", 2]]], [\"hazard\", [[\"ch\", 0], [\"h\", 1], [\"lose\", 0]]], [\"receiver\", [[\"a\", 2], [\"ch\", 0], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.546875,
+    0.765625
+   ],
+   "arch": [
+    0.59375,
+    1.0
+   ],
+   "arch+robust": [
+    0.59375,
+    1.0
+   ],
+   "hybrid": [
+    0.59375,
+    1.0
+   ],
+   "fitter": [
+    0.859375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.859375,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.53125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ },
+ {
+  "id": "L-7",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 0]]], [\"receiver\", [[\"a\", 1], [\"ch\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 1.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.5,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.578125,
+    0.703125
+   ],
+   "arch": [
+    0.578125,
+    0.703125
+   ],
+   "arch+robust": [
+    0.578125,
+    0.703125
+   ],
+   "hybrid": [
+    0.578125,
+    0.703125
+   ],
+   "fitter": [
+    0.75,
+    0.734375
+   ],
+   "fitter+robust": [
+    0.75,
+    0.734375
+   ],
+   "shuffled": [
+    0.0,
+    0.265625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 3
+ },
+ {
+  "id": "L-8",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 1], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"ch\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 1]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 1], [\"h\", 1]]]]",
+  "win": {
+   "arch_strict": 1.0,
+   "arch": 1.0,
+   "arch+robust": 1.0,
+   "hybrid": 1.0,
+   "fitter": 0.0,
+   "fitter+robust": 1.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.59375,
+    0.875
+   ],
+   "arch": [
+    0.640625,
+    1.0
+   ],
+   "arch+robust": [
+    0.640625,
+    1.0
+   ],
+   "hybrid": [
+    0.640625,
+    1.0
+   ],
+   "fitter": [
+    0.84375,
+    0.890625
+   ],
+   "fitter+robust": [
+    0.84375,
+    0.890625
+   ],
+   "shuffled": [
+    0.0,
+    0.65625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 0
+ },
+ {
+  "id": "L-9",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 2]]], [\"hazard\", [[\"ch\", 1], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 1], [\"ch\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 0], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.71875,
+    1.0
+   ],
+   "arch": [
+    0.71875,
+    1.0
+   ],
+   "arch+robust": [
+    0.71875,
+    1.0
+   ],
+   "hybrid": [
+    0.71875,
+    1.0
+   ],
+   "fitter": [
+    0.90625,
+    1.0
+   ],
+   "fitter+robust": [
+    0.90625,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.28125
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 2
+ },
+ {
+  "id": "L-10",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 0], [\"k\", 1]]], [\"hazard\", [[\"ch\", 1], [\"h\", 1], [\"lose\", 0]]], [\"receiver\", [[\"a\", 1], [\"ch\", 0], [\"fatal\", 1]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 0]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.71875,
+    0.921875
+   ],
+   "arch": [
+    0.609375,
+    1.0
+   ],
+   "arch+robust": [
+    0.609375,
+    1.0
+   ],
+   "hybrid": [
+    0.609375,
+    1.0
+   ],
+   "fitter": [
+    0.890625,
+    1.0
+   ],
+   "fitter+robust": [
+    0.890625,
+    1.0
+   ],
+   "shuffled": [
+    0.0,
+    0.640625
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 4
+ },
+ {
+  "id": "L-11",
+  "graph": "L[[\"converter\", [[\"arm\", 0], [\"ch\", 0], [\"flip\", 1], [\"k\", 1]]], [\"hazard\", [[\"ch\", 0], [\"h\", 2], [\"lose\", 1]]], [\"receiver\", [[\"a\", 2], [\"ch\", 1], [\"fatal\", 0]]], [\"source\", [[\"ch\", 0], [\"wrap\", 0]]], [\"source\", [[\"ch\", 1], [\"wrap\", 1]]], [\"switch\", [[\"ch\", 1], [\"eat\", 0], [\"h\", 0]]]]",
+  "win": {
+   "arch_strict": 0.0,
+   "arch": 0.0,
+   "arch+robust": 0.0,
+   "hybrid": 0.0,
+   "fitter": 0.0,
+   "fitter+robust": 0.0,
+   "shuffled": 0.0,
+   "oracle": 1.0
+  },
+  "fid": {
+   "arch_strict": [
+    0.625,
+    0.96875
+   ],
+   "arch": [
+    0.625,
+    0.96875
+   ],
+   "arch+robust": [
+    0.625,
+    0.96875
+   ],
+   "hybrid": [
+    0.625,
+    0.96875
+   ],
+   "fitter": [
+    0.9375,
+    1.0
+   ],
+   "fitter+robust": [
+    0.9375,
+    1.0
+   ],
+   "shuffled": [
+    0.109375,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ]
+  },
+  "replay_errors": 1
+ }
+]
